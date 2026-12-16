@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 | AI 화질 업스케일러</title>
+<meta name="description" content="AI 화질 업스케일러의 개인정보처리방침입니다. 사진은 서버로 전송되지 않고 브라우저 안에서만 처리되며, AI 모델 파일만 처음 한 번 CDN에서 내려받습니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yunhaer.github.io/ai-upscaler/privacy.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d28d9'/%3E%3Cpath d='M16 42l10-12 8 8 5-6 9 10H16z' fill='%23fff'/%3E%3Ccircle cx='43' cy='21' r='4.5' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+<style>
+  :root{ --bg:#f6f5fb; --card:#fff; --text:#100e1c; --soft:#3a3554; --muted:#6a6489; --border:#e3def3; --primary:#6d28d9; --ok-soft:#e7f8f0; --ok:#047857; --warn-soft:#fef3e2; --warn:#b45309; }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0a0a14; --card:#12111e; --text:#eceaf8; --soft:#c6c1e0; --muted:#8f89ae; --border:#26233b; --primary:#a78bfa; --ok-soft:#0d2a22; --ok:#34d399; --warn-soft:#33260c; --warn:#fbbf24; }
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.75;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 18px 60px; }
+  header{ border-bottom:1px solid var(--border); margin-bottom:26px; }
+  header .wrap{ padding:16px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .brand{ font-weight:800; color:var(--text); text-decoration:none; font-size:.95rem; }
+  a{ color:var(--primary); }
+  h1{ font-size:1.5rem; letter-spacing:-.03em; margin:0 0 6px; }
+  .lead{ color:var(--muted); font-size:.88rem; margin:0 0 26px; }
+  h2{ font-size:1.02rem; margin:28px 0 8px; letter-spacing:-.02em; }
+  p, li{ font-size:.9rem; color:var(--soft); }
+  ul{ padding-left:20px; }
+  .box{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; }
+  .ok{ background:var(--ok-soft); border:1px solid var(--ok); border-radius:14px; padding:14px 16px; }
+  .ok p{ margin:0; color:var(--ok); font-weight:700; }
+  .ok small{ display:block; color:var(--soft); font-weight:500; margin-top:4px; }
+  .note{ background:var(--warn-soft); border:1px solid var(--warn); border-radius:14px; padding:12px 15px; margin-top:12px; }
+  .note p{ margin:0; color:var(--warn); font-size:.85rem; }
+  table{ width:100%; border-collapse:collapse; font-size:.85rem; margin:10px 0 0; }
+  th,td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); color:var(--soft); vertical-align:top; }
+  th{ font-size:.76rem; color:var(--muted); }
+  code{ background:var(--card); border:1px solid var(--border); border-radius:6px; padding:1px 5px; font-size:.84em; }
+  footer{ margin-top:34px; border-top:1px solid var(--border); padding-top:16px; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./index.html">✦ AI 화질 업스케일러</a><a href="./index.html">도구로 돌아가기</a></div></header>
+<div class="wrap">
+  <h1>개인정보처리방침</h1>
+  <p class="lead">시행일: 2026년 12월 16일 · 최종 개정일: 2026년 12월 16일</p>
+
+  <div class="ok">
+    <p>사진은 서버로 전송되지 않습니다.</p>
+    <small>이 사이트는 이미지 업로드 기능이 아예 없습니다. 사진은 브라우저 안에서만 열리고 키워지며, AI 업스케일 추론도 사용자의 기기(브라우저 WebGL)에서 실행됩니다. 사진 픽셀은 어디에도 전송·저장되지 않습니다.</small>
+  </div>
+
+  <h2>1. 수집하는 개인정보</h2>
+  <p>본 사이트는 회원가입·로그인·문의 폼을 운영하지 않으며, 이름·전화번호·이메일 등 개인을 식별할 수 있는 정보를 수집하지 않습니다. 업스케일을 위해 선택한 사진과 설정값은 사용자의 브라우저 메모리에서만 처리되며, 어디에도 업로드·저장·전송되지 않습니다. 페이지를 닫거나 새로고침하면 메모리에서 사라집니다.</p>
+
+  <h2>2. 사진과 AI 모델의 처리 위치</h2>
+  <ul>
+    <li><strong>사진 데이터</strong> — 브라우저의 Canvas API로 읽어 기기 안에서만 확대·복원합니다. 서버는 물론 어떤 외부 주소로도 사진 픽셀이나 파일 이름이 전송되지 않습니다.</li>
+    <li><strong>초고속 선명 확대 모드</strong> — 페이지에 내장된 코드(JavaScript)만으로 기기 안에서 처리하며, 외부 네트워크 요청이 전혀 없습니다.</li>
+    <li><strong>AI 정밀 복원 모드</strong> — 브라우저가 AI 실행 엔진(tf.js)과 공개 초해상도 모델 파일(ESRGAN 경량 모델)을 CDN(jsDelivr 또는 예비로 unpkg)에서 내려받아 기기 안에서 직접 실행합니다. 이때 CDN에는 모델 파일을 요청한 일반 웹 요청(IP 주소·브라우저 정보 등 서비스 제공에 필요한 범위)만 전송되며, 사진이나 사용자의 입력은 함께 전송되지 않습니다.</li>
+    <li><strong>결과 파일</strong> — 결과 이미지는 브라우저 메모리의 Blob으로만 만들고, 사용자가 <strong>결과 다운로드</strong>를 누를 때 기기에 저장됩니다.</li>
+  </ul>
+
+  <div class="note"><p>⚠ AI 정밀 복원 모드에서 CDN을 사용할 수 없거나 네트워크가 느리면, 도구는 자동으로 초고속 선명 확대 모드로 전환해 처리합니다. 이때도 사진은 외부로 나가지 않습니다.</p></div>
+
+  <h2>3. 메타데이터(EXIF·위치 정보)</h2>
+  <p>사진 파일에는 촬영 위치(GPS), 촬영 기기, 촬영 시각 등이 메타데이터(EXIF)로 들어 있을 수 있습니다. 본 사이트는 원본 파일을 그대로 전달하지 않고, 캔버스에 다시 그려 새 파일을 만듭니다. 따라서 결과 파일에는 원본의 EXIF·GPS·XMP 같은 메타데이터가 포함되지 않습니다. 원본 파일은 읽기만 하며 수정·삭제되지 않습니다.</p>
+
+  <h2>4. 쿠키와 광고(Google AdSense)</h2>
+  <p>이 사이트는 무료 운영을 위해 향후 Google AdSense 광고를 게재할 수 있습니다. Google을 포함한 제3자 광고 사업자는 쿠키를 사용하여 사용자의 이전 방문을 기반으로 광고를 표시할 수 있습니다. 사용자는 <a href="https://www.google.com/settings/ads" rel="noopener">Google 광고 설정</a>에서 맞춤형 광고를 해제할 수 있으며, 브라우저 설정에서 쿠키를 거부하거나 삭제할 수 있습니다.</p>
+  <p>현재 이 페이지는 어떤 광고 스크립트도 불러오지 않으며, 광고가 도입되면 본 방침을 갱신해 알립니다.</p>
+
+  <h2>5. 브라우저 저장소</h2>
+  <p>이 도구는 사진이나 설정을 서버에 저장하지 않습니다. AI 모델 파일은 브라우저의 HTTP 캐시에 남아 다음 방문 때 다시 내려받지 않을 수 있으며, 이 캐시는 브라우저 설정에서 언제든 지울 수 있습니다. 이 사이트는 자체적인 추적 쿠키나 광고 프로필을 만들지 않습니다.</p>
+
+  <h2>6. 외부 서비스 연락처</h2>
+  <div class="box">
+    <table>
+      <tr><th>용도</th><th>서비스</th><th>보내지는 것</th></tr>
+      <tr><td>AI 엔진·모델 파일 다운로드</td><td>cdn.jsdelivr.net, unpkg.com</td><td>모델 파일 요청(사진 데이터 없음)</td></tr>
+      <tr><td>광고(도입 시)</td><td>Google AdSense</td><td>광고 요청·쿠키(도입 시에만)</td></tr>
+    </table>
+  </div>
+
+  <h2>7. 이용자의 권리와 문의</h2>
+  <p>이 사이트는 개인 식별 정보를 보관하지 않으므로 열람·정정·삭제할 계정 데이터가 없습니다. 브라우저 캐시를 지우면 모델 파일까지 즉시 제거됩니다. 방침에 대한 문의는 사이트 운영 채널을 통해 받습니다.</p>
+
+  <h2>8. 방침 변경</h2>
+  <p>본 방침은 관련 법령이나 서비스 변경에 따라 개정될 수 있으며, 개정 시 이 페이지 상단의 최종 개정일을 갱신합니다.</p>
+
+  <footer>
+    © 2026 AI 화질 업스케일러 · <a href="./index.html">도구로 돌아가기</a> ·
+    <a href="https://yunhaer.github.io/stock-calc/" rel="noopener">주식 평단가·양도세 계산기</a> ·
+    <a href="https://yunhaer.github.io/dilution-sim/" rel="noopener">CB·유상증자 희석 시뮬레이터</a> ·
+    <a href="https://yunhaer.github.io/image-tools/" rel="noopener">이미지 용량 압축·리사이즈</a>
+  </footer>
+</div>
+</body>
+</html>

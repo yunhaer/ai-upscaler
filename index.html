@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무료 AI 화질 업스케일러 | 사진 2배·4배 고화질 복원</title>
+<meta name="description" content="흐릿한 사진·썸네일·일러스트·캡처를 AI로 2배·4배 선명하게 복원하세요. 사진을 서버로 보내지 않고 브라우저 안에서만 업스케일하며, 타일 분할 처리와 전/후 비교 슬라이더, PNG·WebP·JPEG 저장까지 무료로 지원합니다.">
+<meta name="keywords" content="AI 업스케일러,이미지 화질 개선,사진 화질 복원,사진 선명하게,이미지 2배 확대,4배 업스케일,저화질 사진 복원,이미지 업스케일링,캡처 또렷하게,썸네일 화질 개선,waifu2x 대체,esrgan,브라우저 AI,무료 사진 확대">
+<meta name="author" content="AI 화질 업스케일러">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#6d28d9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a14" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yunhaer.github.io/ai-upscaler/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d28d9'/%3E%3Cpath d='M16 42l10-12 8 8 5-6 9 10H16z' fill='%23fff'/%3E%3Ccircle cx='43' cy='21' r='4.5' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI 화질 업스케일러">
+<meta property="og:title" content="무료 AI 화질 업스케일러 — 사진 2배·4배 고화질 복원">
+<meta property="og:description" content="흐릿한 사진·썸네일·캡처를 AI로 2배·4배 선명하게. 사진은 서버로 보내지 않고 브라우저 안에서만 업스케일합니다.">
+<meta property="og:image" content="https://yunhaer.github.io/ai-upscaler/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://yunhaer.github.io/ai-upscaler/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무료 AI 화질 업스케일러 — 사진 2배·4배 고화질 복원">
+<meta name="twitter:description" content="저화질 사진·캡처를 브라우저 안에서 AI로 2배·4배 복원. 서버 전송 없음, 무료.">
+<meta name="twitter:image" content="https://yunhaer.github.io/ai-upscaler/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "무료 AI 화질 업스케일러 (2배·4배 고화질 복원)",
+      "url": "https://yunhaer.github.io/ai-upscaler/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "browserRequirements": "Canvas API와 WebGL을 지원하는 최신 브라우저 (AI 정밀 복원은 WebGL 필요, 초고속 모드는 Canvas만 있으면 동작)",
+      "description": "카톡 저화질 사진, 썸네일, 일러스트, 캡처 이미지를 서버 전송 없이 브라우저 안에서 AI로 2배·4배 고화질 복원·업스케일하는 무료 웹 도구. 타일 분할 처리, 진행률·취소, 전/후 비교 슬라이더와 2배 돋보기, PNG·WebP·JPEG 저장을 지원합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "JPG·PNG·WebP 드래그 앤 드롭 업로드와 파일 선택",
+        "브라우저 내 AI 초해상도 복원(ESRGAN 경량 모델, 2배·4배)",
+        "고속 Lanczos 리샘플링 + 언샤프 마스크 + 노이즈 완화 모드",
+        "타일 분할 처리, 진행률 바(타일 8 / 24), 작업 취소",
+        "전/후 확대 비교 슬라이더, 나란히 보기, 2배 돋보기",
+        "용도 프리셋 3종(저화질 사진 복원·일러스트·텍스트)",
+        "PNG 무손실·WebP·JPEG 출력과 품질 조절",
+        "모바일 메모리 보호 자동 안전 상한과 경고 표시",
+        "사진 서버 전송 없는 100% 브라우저 로컬 처리"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "사진이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전송되지 않습니다. 사진은 서버로 업로드되지 않고 브라우저 안에서만 열리고 키워집니다. AI 정밀 복원 모드에서도 사진 픽셀은 기기를 떠나지 않으며, 첫 실행 때 AI 엔진(tf.js)과 모델 파일만 CDN에서 내려받습니다. 모델을 한 번 받은 뒤에는 인터넷을 끊어도 변환이 동작합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 업스케일링은 어떤 원리로 화질을 높이나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "여러 장의 고화질·저화질 사진 쌍으로 학습된 ESRGAN 계열 초해상도 모델이 흐릿한 경계와 질감을 보고 원래 있었을 법한 고해상도 픽셀을 추정해 채워 넣습니다. 단순히 픽셀을 늘리는 확대와 달리 윤곽과 미세 질감이 살아나지만, 없는 내용을 추정해 만드는 기술이라 원본에 없는 무늬나 글자가 생길 수도 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 정밀 복원과 초고속 선명 확대는 어떻게 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI 정밀 복원은 브라우저에 내려받은 ESRGAN 경량 모델로 타일마다 추론해 윤곽과 질감을 복원합니다. 화질은 좋지만 첫 실행에 약 2.4MB를 내려받고 기기에 따라 수 초에서 수십 초가 걸립니다. 초고속 선명 확대는 다운로드 없이 Lanczos 리샘플링과 언샤프 마스크, 노이즈 완화만으로 1초 안팎에 처리하는 모드입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2배와 4배 중 무엇을 고르는 게 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "카톡·블로그 썸네일처럼 가로 400~800px짜리 이미지는 2배만 해도 충분합니다. 300px 이하의 아주 작은 아이콘·캡처를 크게 키우거나 인쇄용으로 쓸 때만 4배를 권합니다. 4배는 픽셀 수가 16배로 늘어 처리 시간과 메모리가 훨씬 많이 들고, 원본에 없는 디테일이 과장될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "모바일에서 브라우저가 튕기지 않을까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "작은 타일로 나눠 처리해서 한 번에 큰 메모리를 쓰지 않도록 만들었습니다. 예상 출력이 1600만 화소(휴대폰에서는 800만 화소)를 넘으면 원본을 자동으로 줄여 안전 상한 안에 맞추고, 결과가 800만 화소를 넘거나 1500px 이상을 4배로 키울 때는 경고를 먼저 보여 줍니다. 처리 중에는 타일 진행률이 표시되고 언제든 취소 버튼으로 멈출 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 이미지 형식을 지원하나요? 투명 PNG도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JPG, PNG, WebP를 지원합니다. 투명한 PNG·WebP는 투명도(알파 채널)를 그대로 유지하며, RGB 색상만 업스케일하고 알파는 Lanczos 보간으로 함께 확대합니다. 일부 아이폰 HEIC나 GIF는 브라우저가 열지 못할 수 있으니, 그럴 때는 먼저 JPG나 PNG로 저장한 뒤 올려 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결과물은 어떤 형식으로 저장되나요? 원본보다 화질이 좋아지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PNG(무손실·투명 유지), WebP(작은 용량), JPEG(높은 호환성·투명 부분은 흰색) 중에서 골라 저장합니다. 저해상도 JPEG처럼 손실 압축 흔적이 심한 이미지는 AI 복원 후 PNG로 저장하는 편이 가장 깔끔합니다. 결과 품질은 원본 상태와 기기 성능에 따라 달라지므로, 저장 전에 전/후 비교와 2배 돋보기로 직접 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f6f5fb;
+    --bg-2:#e9e4fb;
+    --card:#ffffff;
+    --card-2:#f8f6fd;
+    --text:#100e1c;
+    --soft:#3a3554;
+    --muted:#6a6489;
+    --border:#e3def3;
+    --border-2:#c9c1e8;
+    --primary:#6d28d9;
+    --primary-2:#2563eb;
+    --primary-soft:#f0ebfd;
+    --ok:#047857;
+    --ok-soft:#e7f8f0;
+    --warn:#b45309;
+    --warn-soft:#fef3e2;
+    --danger:#be123c;
+    --danger-soft:#ffe9ee;
+    --shadow:0 1px 2px rgba(16,14,28,.05), 0 18px 36px -26px rgba(40,25,90,.42);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a14;
+      --bg-2:#141029;
+      --card:#12111e;
+      --card-2:#191728;
+      --text:#eceaf8;
+      --soft:#c6c1e0;
+      --muted:#8f89ae;
+      --border:#26233b;
+      --border-2:#3a3559;
+      --primary:#a78bfa;
+      --primary-2:#60a5fa;
+      --primary-soft:#1c1638;
+      --ok:#34d399;
+      --ok-soft:#0d2a22;
+      --warn:#fbbf24;
+      --warn-soft:#33260c;
+      --danger:#fb7185;
+      --danger-soft:#3a1220;
+      --shadow:0 1px 2px rgba(0,0,0,.45), 0 22px 44px -28px rgba(0,0,0,.85);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.65;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    background-image:radial-gradient(1000px 440px at 8% -10%, var(--bg-2), transparent 70%), radial-gradient(760px 420px at 100% 0%, var(--primary-soft), transparent 65%);
+    background-repeat:no-repeat;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1060px; margin:0 auto; padding:0 16px; }
+  .skip{ position:absolute; left:-9999px; }
+  .skip:focus{ left:8px; top:8px; z-index:50; background:var(--card); padding:8px 12px; border-radius:10px; }
+  a{ color:var(--primary); }
+  h2,h3{ letter-spacing:-.02em; }
+
+  /* ── header ── */
+  .site-header{ position:sticky; top:0; z-index:30; border-bottom:1px solid var(--border); background:color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter:blur(10px); }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; }
+  .brand{ display:inline-flex; align-items:center; gap:8px; font-weight:800; letter-spacing:-.02em; color:var(--text); text-decoration:none; font-size:.98rem; }
+  .brand .mark{ width:26px; height:26px; border-radius:8px; background:var(--primary); display:inline-flex; align-items:center; justify-content:center; color:#fff; font-size:.8rem; }
+  .header-note{ font-size:.73rem; color:var(--muted); font-weight:700; }
+
+  /* ── hero ── */
+  .hero{ padding:30px 0 4px; }
+  .eyebrow{ display:inline-block; margin:0 0 12px; font-size:.73rem; font-weight:800; letter-spacing:.05em; color:var(--primary); background:var(--primary-soft); border:1px solid color-mix(in srgb, var(--primary) 26%, transparent); padding:5px 10px; border-radius:999px; }
+  h1{ font-size:clamp(1.55rem, 4.6vw, 2.25rem); line-height:1.32; letter-spacing:-.04em; margin:0 0 12px; font-weight:800; }
+  h1 .accent{ color:var(--primary); }
+  .lead{ font-size:.94rem; color:var(--soft); margin:0; max-width:64ch; }
+  .chips{ list-style:none; display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:16px 0 0; }
+  .chips li{ font-size:.75rem; font-weight:800; color:var(--soft); background:var(--card); border:1px solid var(--border); border-radius:999px; padding:5px 10px; }
+
+  /* ── trust ── */
+  .trust{ display:flex; align-items:center; gap:10px; margin:18px 0 0; padding:11px 14px; border-radius:13px; background:var(--ok-soft); border:1px solid color-mix(in srgb, var(--ok) 26%, transparent); }
+  .trust .ico{ font-size:1.05rem; line-height:1; }
+  .trust p{ margin:0; font-size:.82rem; font-weight:800; color:var(--ok); }
+  .trust small{ display:block; font-weight:600; color:var(--soft); font-size:.75rem; margin-top:1px; }
+
+  /* ── card ── */
+  .card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin:16px 0; box-shadow:var(--shadow); }
+  .card-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  .card-head h2{ font-size:1.02rem; margin:0; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .card-head h2 .num{ display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:7px; background:var(--primary-soft); color:var(--primary); font-size:.76rem; font-weight:900; }
+  .hint{ font-size:.78rem; color:var(--muted); margin:0 0 12px; }
+  .hint strong{ color:var(--soft); }
+  .step-card[hidden]{ display:none; }
+
+  /* ── dropzone ── */
+  .dropzone{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:32px 18px; border-radius:14px; border:2px dashed var(--border-2); background:var(--card-2); cursor:pointer; transition:border-color .15s, background .15s, transform .12s; }
+  .dropzone:hover{ border-color:var(--primary); background:var(--primary-soft); }
+  .dropzone:focus-visible{ outline:3px solid color-mix(in srgb, var(--primary) 40%, transparent); outline-offset:2px; }
+  .dropzone.is-over{ border-color:var(--primary); background:var(--primary-soft); transform:scale(1.005); }
+  .dz-ico{ width:52px; height:52px; border-radius:16px; display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(135deg, var(--primary), var(--primary-2)); color:#fff; font-size:1.35rem; box-shadow:0 10px 20px -12px color-mix(in srgb, var(--primary) 80%, #000); }
+  .dz-main{ font-size:.95rem; font-weight:800; margin:6px 0 0; }
+  .dz-sub{ font-size:.77rem; color:var(--muted); margin:0; max-width:50ch; }
+  .dz-actions{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; }
+  .visually-hidden{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+  /* ── file info ── */
+  .file-info{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--primary-soft); border:1px solid color-mix(in srgb, var(--primary) 22%, transparent); }
+  .file-info .fi-thumb{ width:46px; height:46px; border-radius:9px; object-fit:cover; background:var(--card); border:1px solid var(--border); flex:none; }
+  .fi-main{ min-width:0; flex:1 1 180px; }
+  .fi-name{ font-size:.82rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .fi-meta{ font-size:.74rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .fi-meta strong{ color:var(--soft); }
+
+  /* ── buttons ── */
+  .btn{ font:inherit; font-size:.82rem; font-weight:800; color:var(--text); background:var(--card); border:1px solid var(--border-2); border-radius:11px; padding:9px 14px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:background .15s, border-color .15s, transform .1s; text-decoration:none; }
+  .btn:hover{ background:var(--card-2); border-color:var(--primary); }
+  .btn:active{ transform:translateY(1px); }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .btn-primary{ background:var(--primary); border-color:var(--primary); color:#fff; }
+  .btn-primary:hover{ background:color-mix(in srgb, var(--primary) 88%, #000); border-color:color-mix(in srgb, var(--primary) 88%, #000); }
+  .btn-ghost{ background:transparent; }
+  .btn-sm{ font-size:.76rem; padding:6px 10px; border-radius:9px; }
+  .btn-lg{ font-size:.95rem; padding:12px 20px; border-radius:13px; }
+  .btn-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+
+  /* ── mode cards ── */
+  .modes{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .mode{ text-align:left; font:inherit; cursor:pointer; background:var(--card); border:1px solid var(--border); border-radius:13px; padding:11px 12px; display:flex; flex-direction:column; gap:3px; transition:border-color .15s, background .15s, box-shadow .15s; }
+  .mode:hover{ border-color:var(--primary); background:var(--card-2); }
+  .mode strong{ font-size:.86rem; font-weight:800; letter-spacing:-.01em; display:flex; align-items:center; gap:6px; }
+  .mode span{ font-size:.72rem; color:var(--muted); line-height:1.45; }
+  .mode[aria-pressed="true"]{ border-color:var(--primary); background:var(--primary-soft); box-shadow:inset 0 0 0 1px var(--primary); }
+  .mode[aria-pressed="true"] strong{ color:var(--primary); }
+  .mode .tag{ font-size:.63rem; font-weight:900; padding:1px 6px; border-radius:999px; border:1px solid var(--border-2); color:var(--muted); }
+  .mode[aria-pressed="true"] .tag{ border-color:var(--primary); color:var(--primary); }
+
+  /* ── presets ── */
+  .preset-row{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+  .preset{ text-align:left; font:inherit; cursor:pointer; background:var(--card); border:1px solid var(--border); border-radius:13px; padding:11px 12px; display:flex; flex-direction:column; gap:3px; transition:border-color .15s, background .15s, box-shadow .15s; }
+  .preset:hover{ border-color:var(--primary); background:var(--card-2); }
+  .preset strong{ font-size:.84rem; font-weight:800; letter-spacing:-.01em; display:flex; align-items:center; gap:5px; }
+  .preset span{ font-size:.72rem; color:var(--muted); line-height:1.45; }
+  .preset[aria-pressed="true"]{ border-color:var(--primary); background:var(--primary-soft); box-shadow:inset 0 0 0 1px var(--primary); }
+  .preset[aria-pressed="true"] strong{ color:var(--primary); }
+
+  /* ── controls ── */
+  .row{ display:grid; grid-template-columns:132px 1fr; gap:10px 14px; align-items:start; padding:12px 0; border-top:1px solid var(--border); }
+  .row:first-of-type{ border-top:0; padding-top:2px; }
+  .row-label{ font-size:.8rem; font-weight:800; color:var(--soft); padding-top:6px; }
+  .row-body{ min-width:0; }
+  .seg{ display:inline-flex; flex-wrap:wrap; gap:4px; background:var(--card-2); border:1px solid var(--border); border-radius:11px; padding:3px; }
+  .seg button{ font:inherit; font-size:.78rem; font-weight:800; color:var(--muted); background:transparent; border:0; border-radius:8px; padding:6px 12px; cursor:pointer; white-space:nowrap; }
+  .seg button:hover{ color:var(--text); }
+  .seg button[aria-pressed="true"]{ background:var(--card); color:var(--primary); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .seg button:disabled{ opacity:.4; cursor:not-allowed; }
+  .slider-wrap{ display:flex; align-items:center; gap:10px; }
+  .slider-wrap input[type="range"]{ flex:1; min-width:120px; accent-color:var(--primary); height:22px; }
+  .slider-out{ font-size:.82rem; font-weight:900; color:var(--primary); min-width:52px; text-align:right; font-variant-numeric:tabular-nums; }
+  .inline-note{ font-size:.75rem; color:var(--muted); margin:8px 0 0; line-height:1.6; }
+  .inline-note strong{ color:var(--soft); }
+  .inline-note.is-warn{ color:var(--warn); }
+  .model-note{ display:flex; gap:9px; align-items:flex-start; margin-top:10px; padding:10px 12px; border-radius:12px; background:var(--primary-soft); border:1px solid color-mix(in srgb, var(--primary) 22%, transparent); }
+  .model-note p{ margin:0; font-size:.77rem; color:var(--soft); line-height:1.6; }
+  .model-note strong{ color:var(--primary); }
+  .estimate{ margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--card-2); border:1px solid var(--border); font-size:.8rem; color:var(--soft); }
+  .estimate .est-main{ font-weight:800; font-size:.88rem; color:var(--text); font-variant-numeric:tabular-nums; }
+  .estimate .est-main b{ color:var(--primary); }
+  .estimate .est-sub{ font-size:.74rem; color:var(--muted); margin-top:2px; }
+  .est-warn{ margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--warn-soft); border:1px solid color-mix(in srgb, var(--warn) 30%, transparent); color:var(--warn); font-size:.76rem; font-weight:700; line-height:1.55; }
+
+  /* ── run bar / progress ── */
+  .run-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
+  .run-bar .spacer{ flex:1 1 12px; }
+  .progress{ display:none; margin-top:14px; padding:12px 14px; border-radius:13px; background:var(--card-2); border:1px solid var(--border); }
+  .progress.is-on{ display:block; }
+  .prog-top{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .prog-label{ font-size:.8rem; font-weight:800; color:var(--primary); }
+  .prog-pct{ font-size:.78rem; font-weight:900; color:var(--text); font-variant-numeric:tabular-nums; }
+  .prog-bar{ height:8px; border-radius:999px; background:var(--border); overflow:hidden; margin-top:8px; }
+  .prog-bar i{ display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--primary), var(--primary-2)); transition:width .2s; }
+  .prog-detail{ font-size:.72rem; color:var(--muted); margin-top:6px; }
+  .notice{ margin-top:12px; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:var(--card-2); font-size:.78rem; color:var(--soft); line-height:1.6; display:none; }
+  .notice.is-on{ display:block; }
+  .notice.is-warn{ background:var(--warn-soft); border-color:color-mix(in srgb, var(--warn) 34%, transparent); color:var(--warn); }
+  .notice.is-ok{ background:var(--ok-soft); border-color:color-mix(in srgb, var(--ok) 30%, transparent); color:var(--ok); }
+  .notice.is-err{ background:var(--danger-soft); border-color:color-mix(in srgb, var(--danger) 34%, transparent); color:var(--danger); }
+
+  /* ── result summary ── */
+  .sum{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-bottom:12px; }
+  .sum-item{ background:var(--card-2); border:1px solid var(--border); border-radius:12px; padding:9px 11px; min-width:0; }
+  .sum-label{ display:block; font-size:.7rem; font-weight:800; color:var(--muted); }
+  .sum-val{ display:block; font-size:.92rem; font-weight:900; letter-spacing:-.02em; font-variant-numeric:tabular-nums; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sum-val.is-ok{ color:var(--ok); }
+  .sum-val.is-accent{ color:var(--primary); }
+  .sum-val.is-wrap{ white-space:normal; overflow:visible; line-height:1.35; }
+
+  /* ── compare ── */
+  .cmp-toolbar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+  .cmp-frame{ position:relative; border-radius:13px; overflow:hidden; border:1px solid var(--border); background:repeating-conic-gradient(var(--card-2) 0% 25%, var(--card) 0% 50%) 50% / 18px 18px; touch-action:pan-y; user-select:none; }
+  .cmp-stage{ position:relative; line-height:0; }
+  .cmp-before{ display:block; width:100%; height:auto; }
+  .cmp-after{ position:absolute; inset:0; clip-path:inset(0 0 0 var(--split, 50%)); }
+  .cmp-after canvas{ display:block; width:100%; height:100%; }
+  .cmp-line{ position:absolute; top:0; bottom:0; left:var(--split, 50%); width:2px; margin-left:-1px; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.3); pointer-events:none; }
+  .cmp-handle{ position:absolute; top:50%; left:var(--split, 50%); transform:translate(-50%, -50%); width:34px; height:34px; border-radius:50%; background:#fff; color:#111; box-shadow:0 2px 8px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:900; pointer-events:none; }
+  .cmp-label{ position:absolute; top:8px; font-size:.66rem; font-weight:900; padding:3px 7px; border-radius:6px; background:rgba(0,0,0,.62); color:#fff; letter-spacing:.02em; pointer-events:none; line-height:1.5; }
+  .lb-before{ left:8px; }
+  .lb-after{ right:8px; }
+  .cmp-range{ width:100%; margin:10px 0 0; accent-color:var(--primary); }
+  .cmp-meta{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; font-size:.73rem; color:var(--muted); }
+  .cmp-side{ display:none; grid-template-columns:1fr 1fr; gap:8px; }
+  .cmp-side figure{ margin:0; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--card-2); }
+  .cmp-side img, .cmp-side canvas{ display:block; width:100%; height:auto; }
+  .cmp-side figcaption{ font-size:.7rem; font-weight:800; color:var(--muted); padding:6px 9px; border-top:1px solid var(--border); }
+  #cmp-card.is-side .cmp-frame, #cmp-card.is-side .cmp-range{ display:none; }
+  #cmp-card.is-side .cmp-side{ display:grid; }
+  .lens{ display:none; position:absolute; width:220px; height:220px; border-radius:16px; border:2px solid #fff; box-shadow:0 10px 26px rgba(0,0,0,.45); pointer-events:none; z-index:5; background:#000; }
+  .cmp-frame.is-lens .lens{ display:block; }
+  .lens-note{ font-size:.72rem; color:var(--muted); margin:8px 0 0; display:none; }
+  .cmp-frame.is-lens ~ .lens-note, #cmp-card.is-lens .lens-note{ display:block; }
+  .lens-badge{ position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-around; font-size:.6rem; font-weight:900; color:#fff; background:rgba(0,0,0,.55); padding:3px 0; line-height:1.4; }
+
+  /* ── download ── */
+  .dl-row{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
+  .dl-name{ font-size:.78rem; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-wrap:anywhere; }
+  .dl-meta{ font-size:.74rem; color:var(--muted); }
+
+  /* ── guide / faq ── */
+  .guide h2{ font-size:1rem; margin:20px 0 8px; }
+  .guide h2:first-child{ margin-top:0; }
+  .guide h3{ font-size:.9rem; margin:16px 0 4px; }
+  .guide p,.guide li{ font-size:.86rem; color:var(--soft); }
+  .guide ul,.guide ol{ padding-left:19px; }
+  .guide code{ background:var(--card-2); border:1px solid var(--border); border-radius:6px; padding:1px 5px; font-size:.82em; color:var(--text); }
+  .tbl-wrap{ overflow-x:auto; margin:10px 0 0; }
+  .tbl{ width:100%; border-collapse:collapse; font-size:.8rem; }
+  .tbl th,.tbl td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .tbl th{ font-size:.74rem; color:var(--muted); font-weight:800; background:var(--card-2); white-space:nowrap; }
+  .tbl td{ color:var(--soft); }
+  details.faq{ border:1px solid var(--border); border-radius:12px; padding:0; margin:8px 0; background:var(--card-2); }
+  details.faq summary{ cursor:pointer; padding:11px 13px; font-size:.85rem; font-weight:800; list-style:none; display:flex; justify-content:space-between; gap:10px; }
+  details.faq summary::-webkit-details-marker{ display:none; }
+  details.faq summary::after{ content:"+"; color:var(--primary); font-weight:900; }
+  details.faq[open] summary::after{ content:"−"; }
+  details.faq p{ margin:0; padding:0 13px 13px; font-size:.83rem; color:var(--soft); }
+
+  /* ── ad / footer ── */
+  .ad-slot{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:96px; margin:16px 0; border:1px dashed var(--border-2); border-radius:14px; background:var(--card-2); color:var(--muted); text-align:center; }
+  .ad-slot span{ font-size:.74rem; font-weight:800; opacity:.8; }
+  .ad-slot small{ font-size:.68rem; opacity:.65; }
+  .ad-slot[data-ad="mid"]{ min-height:250px; }
+  .site-footer{ margin:26px 0 0; border-top:1px solid var(--border); padding:18px 0 40px; }
+  .disclaimer{ font-size:.76rem; color:var(--muted); line-height:1.7; margin:0 0 10px; }
+  .disclaimer strong{ color:var(--soft); }
+  .meta{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.72rem; color:var(--muted); }
+
+  /* ── toast ── */
+  #toast{ position:fixed; left:50%; bottom:22px; transform:translate(-50%, 20px); opacity:0; pointer-events:none; background:#14121f; color:#fff; font-size:.8rem; font-weight:800; padding:10px 16px; border-radius:11px; box-shadow:0 12px 30px -12px rgba(0,0,0,.6); transition:opacity .18s, transform .18s; z-index:60; max-width:calc(100vw - 32px); text-align:center; }
+  #toast.show{ opacity:1; transform:translate(-50%, 0); }
+  .is-hidden{ display:none !important; }
+
+  @media (max-width:760px){
+    .preset-row{ grid-template-columns:1fr; }
+    .modes{ grid-template-columns:1fr; }
+    .sum{ grid-template-columns:repeat(2, 1fr); }
+    .row{ grid-template-columns:1fr; gap:6px; padding:11px 0; }
+    .row-label{ padding-top:0; }
+  }
+  @media (max-width:560px){
+    .cmp-side{ grid-template-columns:1fr; }
+    .header-note{ display:none; }
+    .dropzone{ padding:24px 14px; }
+    .lens{ width:176px; height:176px; }
+    .btn-lg{ flex:1 1 100%; justify-content:center; }
+  }
+  @media print{ .site-header,.ad-slot,.btn,.seg,.preset-row,.modes,.lens,.cmp-range,#progress{ display:none !important; } body{ background:#fff; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">AI 업스케일러로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">✦</span>AI 화질 업스케일러</a>
+    <span class="header-note">무료 · 회원가입 없음 · 사진 서버 전송 없음</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">무료 · 브라우저 내장 AI · 설치 없음</span>
+    <h1>흐릿한 사진, AI로 <span class="accent">2배·4배</span> 선명하게</h1>
+    <p class="lead">카톡으로 받은 저화질 사진, 작은 썸네일, 일러스트, 글자가 뭉개진 캡처를 서버 전송 없이 브라우저 안에서만 고화질로 복원합니다. AI 정밀 복원과 1초 만에 끝나는 초고속 선명 확대 중에 골라 쓰세요.</p>
+    <ul class="chips">
+      <li>JPG · PNG · WebP</li>
+      <li>2배 기본 / 4배 선택</li>
+      <li>타일 분할 처리 + 진행률 + 취소</li>
+      <li>전/후 비교 슬라이더 · 2배 돋보기</li>
+      <li>PNG · WebP · JPEG 저장</li>
+    </ul>
+    <div class="trust">
+      <span class="ico" aria-hidden="true">🔒</span>
+      <p>내 사진이 서버로 전송되지 않고 기기 안에서만 처리됩니다
+        <small>AI 모델(약 2.4MB)만 처음 한 번 CDN에서 내려받으며, 사진 픽셀은 네트워크로 나가지 않습니다. 인터넷을 끊어도 변환이 동작합니다.</small>
+      </p>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad="top"><span>애드센스 배치 자리 1</span><small>광고 영역 — 상단 배너</small></div>
+
+  <section class="card" id="tool">
+    <div class="card-head">
+      <h2><span class="num">1</span>이미지 올리기</h2>
+      <span class="hint" style="margin:0">최대 30MB · JPG / PNG / WebP</span>
+    </div>
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="이미지를 여기로 끌어다 놓거나 파일 선택 버튼으로 고르세요">
+      <span class="dz-ico" aria-hidden="true">⬆</span>
+      <p class="dz-main">이미지를 여기로 끌어다 놓거나 아래 버튼으로 선택하세요</p>
+      <p class="dz-sub">카톡 저화질 사진 · 썸네일 · 일러스트 · 텍스트 캡처 모두 가능 · 파일은 브라우저 안에서만 열립니다</p>
+      <div class="dz-actions">
+        <button type="button" class="btn btn-primary" id="btn-pick">파일 선택</button>
+      </div>
+    </div>
+    <input type="file" id="file-input" class="visually-hidden" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-label="업스케일할 이미지 파일 선택">
+
+    <div id="file-info" class="file-info is-hidden">
+      <img id="fi-thumb" class="fi-thumb" alt="원본 미리보기">
+      <div class="fi-main">
+        <div id="fi-name" class="fi-name"></div>
+        <div id="fi-meta" class="fi-meta"></div>
+      </div>
+      <button type="button" class="btn btn-sm" id="btn-change">다른 이미지</button>
+    </div>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="settings-card">
+    <div class="card-head">
+      <h2><span class="num">2</span>복원 방식 · 배율 · 용도</h2>
+    </div>
+
+    <div class="row">
+      <div class="row-label">처리 모드</div>
+      <div class="row-body">
+        <div class="modes" role="group" aria-label="처리 모드 선택">
+          <button type="button" class="mode" data-mode="ai" aria-pressed="true">
+            <strong>AI 정밀 복원 <span class="tag">고화질</span></strong>
+            <span>ESRGAN 경량 모델이 윤곽과 질감을 추정해 복원 · 타일 분할 처리 · 첫 실행 약 2.4MB 다운로드</span>
+          </button>
+          <button type="button" class="mode" data-mode="fast" aria-pressed="false">
+            <strong>초고속 선명 확대 <span class="tag">1초</span></strong>
+            <span>다운로드 0 · Lanczos 리샘플링 + 언샤프 마스크 + 노이즈 완화 · AI 모델을 못 불러오면 자동 대체</span>
+          </button>
+        </div>
+        <div class="model-note" id="mode-note"><p id="mode-note-text"></p></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-label">배율</div>
+      <div class="row-body">
+        <div class="seg" role="group" aria-label="배율 선택">
+          <button type="button" data-scale="2" aria-pressed="true">2배 (기본)</button>
+          <button type="button" data-scale="4" aria-pressed="false">4배</button>
+        </div>
+        <p class="inline-note">가로·세로를 각각 <strong>2배</strong> 또는 <strong>4배</strong>로 키웁니다. 4배는 픽셀 수가 16배로 늘어 처리 시간과 메모리가 더 듭니다.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-label">용도 프리셋</div>
+      <div class="row-body">
+        <div class="preset-row" role="group" aria-label="용도 프리셋 선택">
+          <button type="button" class="preset" data-preset="photo" aria-pressed="true"><strong>저화질 사진 복원</strong><span>노이즈를 눌러 주고 자연스럽게 선명하게</span></button>
+          <button type="button" class="preset" data-preset="illustration" aria-pressed="false"><strong>일러스트·애니 선명하게</strong><span>윤곽선은 또렷하게, 링잉은 적게</span></button>
+          <button type="button" class="preset" data-preset="text" aria-pressed="false"><strong>텍스트·캡처 또렷하게</strong><span>글자 획 경계를 강하게 강조</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-label">출력 형식</div>
+      <div class="row-body">
+        <div class="seg" role="group" aria-label="출력 형식 선택">
+          <button type="button" data-fmt="png" aria-pressed="true">PNG 무손실</button>
+          <button type="button" data-fmt="webp" aria-pressed="false">WebP</button>
+          <button type="button" data-fmt="jpeg" aria-pressed="false">JPEG</button>
+        </div>
+        <div class="slider-wrap is-hidden" id="quality-row" style="margin-top:9px">
+          <label for="in-quality" class="inline-note" style="margin:0">품질</label>
+          <input type="range" id="in-quality" min="60" max="100" step="1" value="92">
+          <output id="q-out" class="slider-out" for="in-quality">92%</output>
+        </div>
+        <p class="inline-note" id="fmt-note">PNG 무손실 — 글자·일러스트에 가장 깔끔하고 투명도(알파)를 유지합니다. 사진은 WebP나 JPEG가 용량이 작습니다.</p>
+      </div>
+    </div>
+
+    <div class="estimate" id="estimate">
+      <div class="est-main" id="est-main">이미지를 올리면 예상 출력 해상도를 여기에 표시합니다.</div>
+      <div class="est-sub" id="est-sub"></div>
+      <div class="est-warn is-hidden" id="est-warn"></div>
+    </div>
+
+    <div class="run-bar">
+      <button type="button" class="btn btn-primary btn-lg" id="btn-run" disabled>업스케일 시작</button>
+      <button type="button" class="btn btn-lg is-hidden" id="btn-cancel">취소</button>
+      <span class="spacer"></span>
+      <span class="dl-meta" id="run-hint">이미지를 먼저 올려 주세요.</span>
+    </div>
+
+    <div class="progress" id="progress" role="group" aria-label="처리 진행률">
+      <div class="prog-top"><span class="prog-label" id="prog-label">준비 중...</span><span class="prog-pct" id="prog-pct">0%</span></div>
+      <div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar"><i id="prog-fill"></i></div>
+      <div class="prog-detail" id="prog-detail"></div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad="mid"><span>애드센스 배치 자리 2</span><small>광고 영역 — 본문 중간</small></div>
+
+  <section class="card is-hidden" id="result-card">
+    <div class="card-head">
+      <h2><span class="num">3</span>결과 비교 · 저장</h2>
+      <span class="hint" id="res-stale" style="margin:0"></span>
+    </div>
+    <div class="sum">
+      <div class="sum-item"><span class="sum-label">원본</span><span class="sum-val" id="res-src">-</span></div>
+      <div class="sum-item"><span class="sum-label">결과 해상도</span><span class="sum-val is-accent" id="res-dims">-</span></div>
+      <div class="sum-item"><span class="sum-label">결과 용량</span><span class="sum-val" id="res-size">-</span></div>
+      <div class="sum-item"><span class="sum-label">처리 시간 · 모드</span><span class="sum-val is-ok is-wrap" id="res-mode">-</span></div>
+    </div>
+
+    <div id="cmp-card">
+      <div class="cmp-toolbar">
+        <div class="seg" role="group" aria-label="비교 방식">
+          <button type="button" data-view="slider" aria-pressed="true">슬라이더 비교</button>
+          <button type="button" data-view="side" aria-pressed="false">나란히 비교</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-lens" aria-pressed="false">2배 돋보기</button>
+      </div>
+      <div class="cmp-frame" id="cmp-frame">
+        <div class="cmp-stage" id="cmp-stage">
+          <img class="cmp-before" id="cmp-before" alt="원본 이미지 (결과 크기에 맞춰 확대한 것)">
+          <div class="cmp-after" id="cmp-after"><div id="cmp-after-holder"></div></div>
+          <div class="cmp-line" id="cmp-line"></div>
+          <div class="cmp-handle" aria-hidden="true">↔</div>
+          <span class="cmp-label lb-before">원본 (확대)</span>
+          <span class="cmp-label lb-after">업스케일 결과</span>
+        </div>
+        <canvas class="lens" id="lens" width="220" height="220" aria-hidden="true"></canvas>
+      </div>
+      <input type="range" class="cmp-range" id="cmp-range" min="0" max="100" value="50" step="0.5" aria-label="전/후 비교 슬라이더 위치">
+      <p class="lens-note">돋보기가 켜져 있습니다 — 비교 영역 위에서 마우스나 손가락을 움직이면 그 위치를 2배로 확대해 원본(왼쪽)과 결과(오른쪽)를 나란히 보여 줍니다.</p>
+      <div class="cmp-side" id="cmp-side">
+        <figure><img id="side-before" alt="원본 이미지"><figcaption>원본 (결과 크기로 확대)</figcaption></figure>
+        <figure><div id="side-after-holder"></div><figcaption>업스케일 결과</figcaption></figure>
+      </div>
+      <p class="cmp-meta" id="cmp-meta">슬라이더를 움직여 왼쪽 원본(결과 크기로 늘린 것)과 오른쪽 결과를 비교하세요. AI 복원은 없는 디테일을 추정해 채우므로, 글자나 무늬가 원본과 달라지지 않았는지 꼭 눈으로 확인하세요.</p>
+    </div>
+
+    <div class="dl-row">
+      <button type="button" class="btn btn-primary" id="btn-download">결과 다운로드</button>
+      <button type="button" class="btn" id="btn-again">설정 바꿔 다시 복원</button>
+      <span class="dl-name" id="dl-name"></span>
+    </div>
+  </section>
+
+  <section class="card guide" id="guide-card">
+    <div class="card-head"><h2>사용 방법과 고르는 법</h2></div>
+    <h2>3단계 사용법</h2>
+    <ol>
+      <li>위의 <strong>이미지 올리기</strong> 영역에 사진을 끌어다 놓거나 <strong>파일 선택</strong>을 눌러 JPG·PNG·WebP 파일을 고릅니다.</li>
+      <li><strong>처리 모드</strong>(AI 정밀 복원 / 초고속 선명 확대), <strong>배율</strong>(2배·4배), <strong>용도 프리셋</strong>, <strong>출력 형식</strong>을 고릅니다. 이미지를 올리면 예상 출력 해상도와 안전 상한 안내가 바로 표시됩니다.</li>
+      <li><strong>업스케일 시작</strong>을 누르고 진행률(예: <code>타일 8 / 24 처리 중...</code>)을 지켜본 뒤, <strong>전/후 비교 슬라이더</strong>와 <strong>2배 돋보기</strong>로 결과를 확인하고 <strong>결과 다운로드</strong>로 저장합니다. 처리 중에는 <strong>취소</strong>로 언제든 멈출 수 있습니다.</li>
+    </ol>
+
+    <h2>AI 정밀 복원 vs 초고속 선명 확대</h2>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>항목</th><th>AI 정밀 복원</th><th>초고속 선명 확대 (1초)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>원리</strong></td><td>ESRGAN 경량 초해상도 모델(컨볼루션 신경망)이 흐릿한 경계·질감을 보고 고해상도 픽셀을 추정해 채웁니다.</td><td>Lanczos3 리샘플링으로 확대한 뒤 언샤프 마스크로 경계를 세우고, 사진 프리셋은 노이즈 완화를 먼저 적용합니다.</td></tr>
+          <tr><td><strong>첫 다운로드</strong></td><td>AI 엔진 tf.js 1.4MB + 모델 0.9MB = 약 2.4MB (압축 전송 약 1.1MB). 한 번 받으면 브라우저 캐시에 남습니다.</td><td>없음 (0MB). 페이지에 내장된 코드만으로 즉시 동작합니다.</td></tr>
+          <tr><td><strong>속도</strong></td><td>타일마다 신경망 추론 — 기기 GPU에 따라 수 초 ~ 수십 초. 처리 중 취소 가능.</td><td>보통 1초 안팎. 큰 이미지도 몇 초면 끝납니다.</td></tr>
+          <tr><td><strong>화질</strong></td><td>윤곽과 미세 질감이 실제로 살아납니다. 다만 없는 무늬·글자를 지어낼 수 있습니다.</td><td>원본 픽셀을 수학적으로 보간하므로 없는 디테일이 생기지 않습니다. 흐린 원본은 그대로 흐린 채 더 매끈해집니다.</td></tr>
+          <tr><td><strong>인터넷</strong></td><td>첫 실행 때만 모델을 내려받으면 이후에는 오프라인에서도 동작합니다.</td><td>처음부터 끝까지 오프라인 동작.</td></tr>
+          <tr><td><strong>이럴 때 추천</strong></td><td>카톡·SNS 저화질 사진, 작은 애니·일러스트, 뭉개진 캡처를 정말 또렷하게 만들고 싶을 때.</td><td>빠르게 선명하게만 만들고 싶거나, 모바일 데이터·저사양 기기·네트워크가 막힌 환경일 때.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>배율 선택 가이드</h2>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>원본 크기</th><th>추천 배율</th><th>이유</th></tr></thead>
+        <tbody>
+          <tr><td>가로 300px 이하 (아이콘·작은 캡처)</td><td><strong>4배</strong></td><td>2배로는 여전히 작습니다. 4배면 1200px가 되어 크게 봐도 견딥니다.</td></tr>
+          <tr><td>가로 400 ~ 800px (카톡 사진·썸네일)</td><td><strong>2배</strong> (기본)</td><td>1600px까지 커져 블로그·SNS 게시에 충분하며 처리 시간도 짧습니다.</td></tr>
+          <tr><td>가로 1000px 이상</td><td><strong>2배</strong> 또는 원본 유지 권장</td><td>이미 큰 이미지에 4배를 적용하면 픽셀 수가 16배로 늘어 시간이 오래 걸리고, 자동 안전 상한에 걸려 원본이 줄어들 수 있습니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>모바일 브라우저를 지키는 안전 장치</h2>
+    <ul>
+      <li><strong>타일 분할 처리</strong> — 이미지를 작은 조각(패딩이 겹친 타일)으로 나눠 이어 붙입니다. 한 번에 큰 메모리를 쓰지 않아 모바일에서도 비교적 안전합니다. 화면에는 <code>타일 8 / 24 처리 중...</code>처럼 진행 상황이 표시됩니다.</li>
+      <li><strong>자동 안전 상한</strong> — 예상 출력이 <strong>1600만 화소</strong>(예: 4000×4000, 휴대폰에서는 800만 화소)를 넘으면, 브라우저가 멈추지 않도록 원본을 같은 비율로 줄여 상한 안에 맞춘 뒤 처리합니다. 시작 전에 예상 출력과 달라지는 결과 해상도를 먼저 알려 드립니다.</li>
+      <li><strong>경고 표시</strong> — 결과가 800만 화소를 넘거나, 가로·세로가 1500px 이상인 이미지를 4배로 키우려 하면 주의 문구를 보여 줍니다.</li>
+      <li><strong>취소 버튼</strong> — 타일 하나를 처리할 때마다 취소 여부를 확인하므로, 도중에 멈추면 결과를 저장하지 않고 바로 끝냅니다.</li>
+      <li><strong>폴백</strong> — 네트워크가 느리거나 WebGL이 없어 AI 모델을 불러오지 못하면, 멈추지 않고 <strong>초고속 선명 확대</strong>로 자동 전환해 결과를 만들고 어떤 모드로 처리했는지 명확히 표시합니다.</li>
+    </ul>
+
+    <h2>투명 PNG와 출력 형식</h2>
+    <p>투명한 PNG·WebP는 알파(투명도) 채널을 그대로 유지합니다. 색(RGB)만 업스케일하고 투명도는 Lanczos 보간으로 함께 키웁니다. <strong>PNG</strong>는 무손실이라 글자·일러스트·투명 이미지에 가장 좋고, <strong>WebP</strong>는 같은 화질에서 용량이 작아 웹 게시에, <strong>JPEG</strong>는 호환성이 높지만 투명 부분이 흰색으로 채워지고 손실 압축이 한 번 더 들어갑니다. 저해상도 JPEG 원본은 AI 복원 후 PNG로 저장하는 편이 가장 깔끔합니다.</p>
+
+    <h2>결과를 믿기 전에 확인하세요</h2>
+    <p>AI 업스케일은 흐릿한 픽셀 사이에 “원래 있었을 법한” 디테일을 추정해서 넣는 기술입니다. 얼굴이 매끈해지거나, 작은 글자가 다른 글자처럼 보이거나, 원본에 없던 무늬가 생길 수 있습니다. 신분증·계약서·의료 영상처럼 정확성이 중요한 이미지는 결과를 원본과 반드시 대조하고, 필요하면 초고속 선명 확대 모드로 원본 픽셀을 보존하는 편을 택하세요. 원본 파일은 수정되지 않습니다.</p>
+  </section>
+
+  <section class="card" id="faq-card">
+    <div class="card-head"><h2>자주 묻는 질문 (FAQ)</h2></div>
+    <details class="faq">
+      <summary>사진이 서버로 전송되나요?</summary>
+      <p>전송되지 않습니다. 사진은 서버로 업로드되지 않고 브라우저 안에서만 열리고 키워집니다. AI 정밀 복원 모드에서도 사진 픽셀은 기기를 떠나지 않으며, 첫 실행 때 AI 엔진(tf.js)과 모델 파일만 CDN에서 내려받습니다. 모델을 한 번 받은 뒤에는 인터넷을 끊어도 변환이 동작합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>AI 업스케일링은 어떤 원리로 화질을 높이나요?</summary>
+      <p>여러 장의 고화질·저화질 사진 쌍으로 학습된 ESRGAN 계열 초해상도 모델이 흐릿한 경계와 질감을 보고 원래 있었을 법한 고해상도 픽셀을 추정해 채워 넣습니다. 단순히 픽셀을 늘리는 확대와 달리 윤곽과 미세 질감이 살아나지만, 없는 내용을 추정해 만드는 기술이라 원본에 없는 무늬나 글자가 생길 수도 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>AI 정밀 복원과 초고속 선명 확대는 어떻게 다른가요?</summary>
+      <p>AI 정밀 복원은 브라우저에 내려받은 ESRGAN 경량 모델로 타일마다 추론해 윤곽과 질감을 복원합니다. 화질은 좋지만 첫 실행에 약 2.4MB를 내려받고 기기에 따라 수 초에서 수십 초가 걸립니다. 초고속 선명 확대는 다운로드 없이 Lanczos 리샘플링과 언샤프 마스크, 노이즈 완화만으로 1초 안팎에 처리하는 모드입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>2배와 4배 중 무엇을 고르는 게 좋나요?</summary>
+      <p>카톡·블로그 썸네일처럼 가로 400~800px짜리 이미지는 2배만 해도 충분합니다. 300px 이하의 아주 작은 아이콘·캡처를 크게 키우거나 인쇄용으로 쓸 때만 4배를 권합니다. 4배는 픽셀 수가 16배로 늘어 처리 시간과 메모리가 훨씬 많이 들고, 원본에 없는 디테일이 과장될 수 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>모바일에서 브라우저가 튕기지 않을까요?</summary>
+      <p>작은 타일로 나눠 처리해서 한 번에 큰 메모리를 쓰지 않도록 만들었습니다. 예상 출력이 1600만 화소(휴대폰에서는 800만 화소)를 넘으면 원본을 자동으로 줄여 안전 상한 안에 맞추고, 결과가 800만 화소를 넘거나 1500px 이상을 4배로 키울 때는 경고를 먼저 보여 줍니다. 처리 중에는 타일 진행률이 표시되고 언제든 취소 버튼으로 멈출 수 있습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>어떤 이미지 형식을 지원하나요? 투명 PNG도 되나요?</summary>
+      <p>JPG, PNG, WebP를 지원합니다. 투명한 PNG·WebP는 투명도(알파 채널)를 그대로 유지하며, RGB 색상만 업스케일하고 알파는 Lanczos 보간으로 함께 확대합니다. 일부 아이폰 HEIC나 GIF는 브라우저가 열지 못할 수 있으니, 그럴 때는 먼저 JPG나 PNG로 저장한 뒤 올려 주세요.</p>
+    </details>
+    <details class="faq">
+      <summary>결과물은 어떤 형식으로 저장되나요? 원본보다 화질이 좋아지나요?</summary>
+      <p>PNG(무손실·투명 유지), WebP(작은 용량), JPEG(높은 호환성·투명 부분은 흰색) 중에서 골라 저장합니다. 저해상도 JPEG처럼 손실 압축 흔적이 심한 이미지는 AI 복원 후 PNG로 저장하는 편이 가장 깔끔합니다. 결과 품질은 원본 상태와 기기 성능에 따라 달라지므로, 저장 전에 전/후 비교와 2배 돋보기로 직접 확인하세요.</p>
+    </details>
+  </section>
+
+  <div class="ad-slot" data-ad="bottom"><span>애드센스 배치 자리 3</span><small>광고 영역 — 본문 하단</small></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">
+      <strong>처리 안내</strong> — 이 페이지는 사진을 서버로 전송하지 않고 브라우저 안에서만 업스케일합니다. AI 정밀 복원은 첫 실행 때 AI 엔진(tf.js)과 ESRGAN 경량 모델(약 2.4MB)을 CDN에서 내려받으며, 그 이후에는 사진이 인터넷으로 나가지 않습니다. AI 복원 결과는 추정으로 만들어진 부분이 있을 수 있으니 저장 전에 원본과 비교해 확인하세요. 원본 파일은 수정되지 않습니다.
+    </p>
+    <div class="meta">
+      <span>© 2026 AI 화질 업스케일러 · 2배·4배 고화질 복원</span>
+      <span>
+        <a href="./privacy.html">개인정보처리방침</a> ·
+        <a href="#tool">맨 위로</a> ·
+        <a href="https://yunhaer.github.io/stock-calc/" rel="noopener">주식 평단가·양도세 계산기</a> ·
+        <a href="https://yunhaer.github.io/dilution-sim/" rel="noopener">CB·유상증자 희석 시뮬레이터</a> ·
+        <a href="https://yunhaer.github.io/image-tools/" rel="noopener">이미지 용량 압축·리사이즈</a>
+      </span>
+      <span>사진은 기기 안에서만 처리됩니다</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap" style="padding:20px 0 40px">
+    <p style="font-weight:800">이 도구는 브라우저에서 직접 이미지를 처리하므로 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 켠 뒤 다시 열어 주세요.</p>
+  </div>
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ══════════════════════════════════════════════════════════════
+     CORE:START — 순수 로직 (DOM 없이 동작, 그대로 검증 가능)
+     ══════════════════════════════════════════════════════════════ */
+
+  var MODES = {
+    ai: { key: "ai", label: "AI 정밀 복원", short: "AI 정밀 복원" },
+    fast: { key: "fast", label: "초고속 선명 확대", short: "초고속 선명 확대" }
+  };
+
+  var SCALES = [2, 4];
+
+  var PRESETS = {
+    photo: {
+      key: "photo", label: "저화질 사진 복원",
+      desc: "노이즈를 눌러 주고 자연스럽게 선명하게",
+      denoise: 0.45, sharpen: 0.55, aiSharpen: 0.22
+    },
+    illustration: {
+      key: "illustration", label: "일러스트·애니 선명하게",
+      desc: "윤곽선은 또렷하게, 링잉은 적게",
+      denoise: 0.1, sharpen: 0.8, aiSharpen: 0.3
+    },
+    text: {
+      key: "text", label: "텍스트·캡처 또렷하게",
+      desc: "글자 획 경계를 강하게 강조",
+      denoise: 0, sharpen: 1.05, aiSharpen: 0.4
+    }
+  };
+
+  var FORMATS = {
+    png: { key: "png", mime: "image/png", ext: "png", label: "PNG 무손실", note: "PNG 무손실 — 글자·일러스트에 가장 깔끔하고 투명도(알파)를 유지합니다. 사진은 WebP나 JPEG가 용량이 작습니다." },
+    webp: { key: "webp", mime: "image/webp", ext: "webp", label: "WebP", note: "WebP — 같은 화질에서 JPEG보다 25~35% 가볍습니다. 블로그·웹 게시용으로 권합니다. 투명도(알파)를 유지합니다." },
+    jpeg: { key: "jpeg", mime: "image/jpeg", ext: "jpg", label: "JPEG", note: "JPEG — 호환성이 가장 높지만 투명 부분은 흰색으로 채워지고 손실 압축이 한 번 더 들어갑니다. 사진에 적합합니다." }
+  };
+
+  var LIMITS = {
+    maxFileBytes: 30 * 1024 * 1024,          // 30MB
+    maxSourcePixels: 40000000,                // 4000만 화소
+    maxOutputPixels: 16000000,                // 자동 안전 상한(데스크톱): 1600만 화소 (4000 x 4000)
+    mobileOutputPixels: 8000000,              // 자동 안전 상한(휴대폰): 800만 화소 (2828 x 2828)
+    warnOutputPixels: 8000000,                // 800만 화소 초과 시 경고
+    warnEdge4x: 1500,                         // 1500px 이상을 4배로 키울 때 경고
+    maxSide: 16384                            // 캔버스 한 변 안전 한도
+  };
+
+  var AI_ENGINE = {
+    tfjsVersion: "4.22.0",
+    modelPackage: "@upscalerjs/esrgan-slim",
+    modelVersion: "1.0.0",
+    // 둘 다 실제 HTTP 200 + CORS(access-control-allow-origin: *) 확인된 CDN만 사용한다 (jsdelivr 우선, unpkg 예비)
+    cdns: [
+      {
+        name: "jsdelivr",
+        tfjs: "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js",
+        modelBase: "https://cdn.jsdelivr.net/npm/@upscalerjs/esrgan-slim@1.0.0/models/"
+      },
+      {
+        name: "unpkg",
+        tfjs: "https://unpkg.com/@tensorflow/tfjs@4.22.0/dist/tf.min.js",
+        modelBase: "https://unpkg.com/@upscalerjs/esrgan-slim@1.0.0/models/"
+      }
+    ],
+    // 바이트 크기 (검증 시 curl로 측정한 값, 첫 다운로드 안내용)
+    bytes: {
+      tfjs: 1469843,
+      model2: 12336 + 888300,
+      model4: 12336 + 933804
+    },
+    firstLoadBytes: function (scale) {
+      return AI_ENGINE.bytes.tfjs + (scale === 4 ? AI_ENGINE.bytes.model4 : AI_ENGINE.bytes.model2);
+    },
+    modelUrl: function (cdnIndex, scale) {
+      var c = AI_ENGINE.cdns[cdnIndex] || AI_ENGINE.cdns[0];
+      return c.modelBase + "x" + scale + "/model.json";
+    }
+  };
+
+  function formatBytes(bytes) {
+    var n = Number(bytes) || 0;
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB";
+    var mb = n / (1024 * 1024);
+    if (mb >= 10) return Math.round(mb) + " MB";
+    return mb.toFixed(1) + " MB";
+  }
+
+  function formatPixels(px) {
+    var n = Number(px) || 0;
+    if (n >= 100000000) return (n / 100000000).toFixed(1) + "억 화소";
+    if (n >= 10000) return Math.round(n / 10000) + "만 화소";
+    return n + " 화소";
+  }
+
+  function extOf(name) {
+    var m = /\.([a-z0-9]+)$/i.exec(String(name || ""));
+    return m ? m[1].toLowerCase() : "";
+  }
+
+  function isSupportedFile(file) {
+    var t = String((file && file.type) || "").toLowerCase();
+    if (t === "image/jpeg" || t === "image/png" || t === "image/webp") return true;
+    var e = extOf(file && file.name);
+    return e === "jpg" || e === "jpeg" || e === "png" || e === "webp";
+  }
+
+  /** 파일 메타 검증. ok=false면 code/message를 돌려준다. */
+  function validateMeta(meta) {
+    meta = meta || {};
+    var size = Number(meta.size) || 0;
+    if (meta.name !== undefined || meta.type !== undefined) {
+      if (!isSupportedFile(meta)) {
+        return {
+          ok: false, code: "type",
+          message: "JPG, PNG, WebP 이미지만 지원합니다. HEIC·GIF 등은 먼저 JPG나 PNG로 저장한 뒤 올려 주세요."
+        };
+      }
+    }
+    if (size > LIMITS.maxFileBytes) {
+      return {
+        ok: false, code: "size",
+        message: "파일이 너무 큽니다 (" + formatBytes(size) + "). 최대 " + formatBytes(LIMITS.maxFileBytes) + "까지 지원합니다."
+      };
+    }
+    var w = Number(meta.width) || 0, h = Number(meta.height) || 0;
+    if (w > 0 && h > 0) {
+      if (w * h > LIMITS.maxSourcePixels) {
+        return {
+          ok: false, code: "pixels",
+          message: "이미지가 너무 큽니다 (" + w + " × " + h + ", " + formatPixels(w * h) + "). 최대 " + formatPixels(LIMITS.maxSourcePixels) + "까지 지원합니다."
+        };
+      }
+      if (w > LIMITS.maxSide || h > LIMITS.maxSide) {
+        return {
+          ok: false, code: "side",
+          message: "한 변이 " + LIMITS.maxSide + "px을 넘는 이미지는 브라우저 캔버스 한도 때문에 처리할 수 없습니다."
+        };
+      }
+    }
+    return { ok: true, code: "", message: "" };
+  }
+
+  /**
+   * 예상 출력/안전 상한 계산.
+   * - outW×outH: 그대로 처리했을 때의 출력
+   * - overCap: 1600만 화소 상한을 넘어 원본을 factor배로 줄여야 하는 경우
+   * - inW×inH: 실제로 처리할 입력 크기, finalW×finalH: 실제 출력 크기
+   */
+  function estimate(srcW, srcH, scale, isMobile) {
+    var w = Math.max(1, Math.floor(Number(srcW) || 0));
+    var h = Math.max(1, Math.floor(Number(srcH) || 0));
+    var s = Number(scale) === 4 ? 4 : 2;
+    var outW = w * s, outH = h * s;
+    var outPixels = outW * outH;
+    var cap = isMobile ? LIMITS.mobileOutputPixels : LIMITS.maxOutputPixels;
+    var overCap = outPixels > cap;
+    var factor = overCap ? Math.sqrt(cap / outPixels) : 1;
+    var inW = overCap ? Math.max(1, Math.floor(w * factor)) : w;
+    var inH = overCap ? Math.max(1, Math.floor(h * factor)) : h;
+    var finalW = inW * s, finalH = inH * s;
+    var tooSide = outW > LIMITS.maxSide || outH > LIMITS.maxSide;
+    var warn = !overCap && (outPixels > LIMITS.warnOutputPixels || (s === 4 && Math.max(w, h) >= LIMITS.warnEdge4x));
+    var level = overCap ? "cap" : (warn ? "warn" : "ok");
+    return {
+      srcW: w, srcH: h, scale: s,
+      outW: outW, outH: outH, outPixels: outPixels,
+      overCap: overCap, tooSide: tooSide, factor: factor,
+      inW: inW, inH: inH, finalW: finalW, finalH: finalH, finalPixels: finalW * finalH,
+      warn: warn, level: level,
+      capPixels: cap
+    };
+  }
+
+  /** 기기 유형에 따른 타일 크기·패딩 (모바일은 더 작게 쪼갠다). */
+  function tileConfig(scale, isMobile) {
+    var s = Number(scale) === 4 ? 4 : 2;
+    if (s === 4) return isMobile ? { tile: 64, pad: 8 } : { tile: 128, pad: 12 };
+    return isMobile ? { tile: 96, pad: 8 } : { tile: 160, pad: 12 };
+  }
+
+  function tilePlan(w, h, tile) {
+    var cols = Math.max(1, Math.ceil(w / tile));
+    var rows = Math.max(1, Math.ceil(h / tile));
+    return { cols: cols, rows: rows, total: cols * rows };
+  }
+
+  /**
+   * index번째 타일의 원본 좌표(출력 배율 무관, 원본 픽셀 단위).
+   * - x0,y0 : 내부(이음새 여백 제외) 시작, dw,dh : 내부 크기
+   * - sx,sy,sw,sh : 패딩을 포함해 모델에 넣을 원본 영역
+   * - cropX,cropY : 모델 출력에서 잘라낼 오프셋(×scale)
+   * - ox,oy : 최종 출력에서 붙일 위치(×scale)
+   */
+  function tileRect(index, cols, rows, w, h, tile, pad) {
+    var col = index % cols;
+    var row = Math.floor(index / cols);
+    var x0 = col * tile, y0 = row * tile;
+    var x1 = Math.min(x0 + tile, w), y1 = Math.min(y0 + tile, h);
+    var sx = Math.max(0, x0 - pad), sy = Math.max(0, y0 - pad);
+    var ex = Math.min(w, x1 + pad), ey = Math.min(h, y1 + pad);
+    return {
+      col: col, row: row,
+      x0: x0, y0: y0, dw: x1 - x0, dh: y1 - y0,
+      sx: sx, sy: sy, sw: ex - sx, sh: ey - sy,
+      cropX: x0 - sx, cropY: y0 - sy,
+      ox: x0, oy: y0
+    };
+  }
+
+  function outputName(baseName, scale, mode, fmt) {
+    var base = String(baseName || "image").replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|\s]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 80) || "image";
+    var f = FORMATS[fmt] || FORMATS.png;
+    return base + "_" + (Number(scale) === 4 ? "4x" : "2x") + "_" + (mode === "ai" ? "ai" : "fast") + "." + f.ext;
+  }
+
+  function presetFor(key) { return PRESETS[key] || PRESETS.photo; }
+  function formatFor(key) { return FORMATS[key] || FORMATS.png; }
+
+  /** 알파 채널에 반투명 픽셀이 하나라도 있는지 */
+  function scanAlpha(data) {
+    for (var i = 3; i < data.length; i += 4) {
+      if (data[i] < 250) return true;
+    }
+    return false;
+  }
+
+  /* ── Lanczos3 리샘플링 (순수 JS) ── */
+  function lanczosKernel(x, a) {
+    if (x === 0) return 1;
+    if (x <= -a || x >= a) return 0;
+    var px = Math.PI * x;
+    return (Math.sin(px) / px) * (Math.sin(px / a) / (px / a));
+  }
+
+  /** 1D 리샘플 가중치 테이블: dstLen개의 목적 픽셀마다 (2a)개 탭. */
+  function buildWeights(srcLen, dstLen, a) {
+    var taps = 2 * a;
+    var ratio = dstLen / srcLen;
+    var starts = new Int32Array(dstLen);
+    var weights = new Float32Array(dstLen * taps);
+    for (var i = 0; i < dstLen; i++) {
+      var center = (i + 0.5) / ratio - 0.5;
+      var left = Math.floor(center) - a + 1;
+      starts[i] = left;
+      var sum = 0;
+      var k;
+      for (k = 0; k < taps; k++) {
+        var w = lanczosKernel(center - (left + k), a);
+        weights[i * taps + k] = w;
+        sum += w;
+      }
+      if (sum !== 0) {
+        for (k = 0; k < taps; k++) weights[i * taps + k] /= sum;
+      } else {
+        weights[i * taps + a - 1] = 1;
+      }
+    }
+    return { starts: starts, weights: weights, taps: taps, srcLen: srcLen, dstLen: dstLen, a: a };
+  }
+
+  /** 가로 방향 확대: 소스 행 [y0, y1)을 읽어 out(폭 dw)에 쓴다. RGBA 4채널. */
+  function hPassRows(src, sw, sh, dw, weights, y0, y1, out) {
+    var taps = weights.taps, starts = weights.starts, wts = weights.weights;
+    var a = Math.max(0, y0), b = Math.min(sh, y1);
+    for (var y = a; y < b; y++) {
+      var rowOff = y * sw * 4;
+      var oRow = y * dw * 4;
+      for (var x = 0; x < dw; x++) {
+        var st = starts[x], wOff = x * taps;
+        var r = 0, g = 0, bl = 0, al = 0;
+        for (var k = 0; k < taps; k++) {
+          var sx = st + k;
+          if (sx < 0) sx = 0; else if (sx >= sw) sx = sw - 1;
+          var w = wts[wOff + k];
+          var o = rowOff + sx * 4;
+          r += src[o] * w;
+          g += src[o + 1] * w;
+          bl += src[o + 2] * w;
+          al += src[o + 3] * w;
+        }
+        var d = oRow + x * 4;
+        out[d] = r; out[d + 1] = g; out[d + 2] = bl; out[d + 3] = al;
+      }
+    }
+  }
+
+  /** 세로 방향 확대: hImg(폭 dw, 높이 sh)에서 출력 행 [oy0, oy1)을 만들어 out에 쓴다. */
+  function vPassRows(hImg, dw, sh, dh, weights, oy0, oy1, out) {
+    var taps = weights.taps, starts = weights.starts, wts = weights.weights;
+    var a = Math.max(0, oy0), b = Math.min(dh, oy1);
+    var rows = new Int32Array(taps);
+    var ws = new Float32Array(taps);
+    for (var oy = a; oy < b; oy++) {
+      var st = starts[oy], wOff = oy * taps;
+      for (var k = 0; k < taps; k++) {
+        var sy = st + k;
+        if (sy < 0) sy = 0; else if (sy >= sh) sy = sh - 1;
+        rows[k] = sy;
+        ws[k] = wts[wOff + k];
+      }
+      var dRow = oy * dw * 4;
+      for (var x = 0; x < dw; x++) {
+        var r = 0, g = 0, bl = 0, al = 0;
+        var xo = x * 4;
+        for (var k2 = 0; k2 < taps; k2++) {
+          var so = rows[k2] * dw * 4 + xo;
+          var w = ws[k2];
+          r += hImg[so] * w;
+          g += hImg[so + 1] * w;
+          bl += hImg[so + 2] * w;
+          al += hImg[so + 3] * w;
+        }
+        var d = dRow + xo;
+        out[d] = r; out[d + 1] = g; out[d + 2] = bl; out[d + 3] = al;
+      }
+    }
+  }
+
+  /* ── 노이즈 완화 (3x3 경계 보존 블렌드, 행 단위 커서) ── */
+  function makeDenoiseCursor(data, w, h, strength) {
+    // 이웃과의 채널 합 차이가 이보다 크면 경계로 보고 섞지 않는다 (강도가 높을수록 조금 더 넓게 허용)
+    var thresh = 24 + 36 * Math.max(0, Math.min(1, strength));
+    var rowBytes = w * 4;
+    var prev = new Uint8ClampedArray(rowBytes);
+    var cur = new Uint8ClampedArray(rowBytes);
+    var next = new Uint8ClampedArray(rowBytes);
+    var y = 0;
+    function copyRow(yy, dst) {
+      var off = Math.min(Math.max(yy, 0), h - 1) * rowBytes;
+      for (var i = 0; i < rowBytes; i++) dst[i] = data[off + i];
+    }
+    copyRow(0, prev); copyRow(0, cur); copyRow(1, next);
+    return {
+      pos: function () { return y; },
+      done: function () { return y >= h; },
+      step: function (yEnd) {
+        var b = Math.min(yEnd, h);
+        for (; y < b; y++) {
+          var oRow = y * rowBytes;
+          for (var x = 0; x < w; x++) {
+            var i = x * 4;
+            var r = cur[i], g = cur[i + 1], bl = cur[i + 2];
+            var sr = 1.5 * r, sg = 1.5 * g, sb = 1.5 * bl, sw = 1.5;
+            for (var dy = -1; dy <= 1; dy++) {
+              var buf = dy < 0 ? prev : (dy > 0 ? next : cur);
+              for (var dx = -1; dx <= 1; dx++) {
+                if (dy === 0 && dx === 0) continue;
+                var xx = x + dx;
+                if (xx < 0 || xx >= w) continue;
+                var j = xx * 4;
+                var nr = buf[j], ng = buf[j + 1], nb = buf[j + 2];
+                var diff = Math.abs(nr - r) + Math.abs(ng - g) + Math.abs(nb - bl);
+                if (diff >= thresh) continue;
+                var wt = (1 - diff / thresh) * ((dx === 0 || dy === 0) ? 1 : 0.7);
+                sr += nr * wt; sg += ng * wt; sb += nb * wt; sw += wt;
+              }
+            }
+            data[oRow + i] = r + (sr / sw - r) * strength;
+            data[oRow + i + 1] = g + (sg / sw - g) * strength;
+            data[oRow + i + 2] = bl + (sb / sw - bl) * strength;
+            // 알파는 그대로
+          }
+          var tmp = prev; prev = cur; cur = next; next = tmp;
+          copyRow(y + 2, next);
+        }
+        return y >= h;
+      }
+    };
+  }
+
+  /* ── 언샤프 마스크 (3x3 이항 블러, 행 단위 커서) ── */
+  function makeSharpenCursor(data, w, h, amount) {
+    var rowBytes = w * 4;
+    var prev = new Uint8ClampedArray(rowBytes);
+    var cur = new Uint8ClampedArray(rowBytes);
+    var next = new Uint8ClampedArray(rowBytes);
+    var y = 0;
+    function copyRow(yy, dst) {
+      var off = Math.min(Math.max(yy, 0), h - 1) * rowBytes;
+      for (var i = 0; i < rowBytes; i++) dst[i] = data[off + i];
+    }
+    copyRow(0, prev); copyRow(0, cur); copyRow(1, next);
+    return {
+      pos: function () { return y; },
+      done: function () { return y >= h; },
+      step: function (yEnd) {
+        var b = Math.min(yEnd, h);
+        for (; y < b; y++) {
+          var oRow = y * rowBytes;
+          for (var x = 0; x < w; x++) {
+            var xm = (x > 0 ? x - 1 : 0) * 4;
+            var xp = (x < w - 1 ? x + 1 : w - 1) * 4;
+            var xc = x * 4;
+            for (var c = 0; c < 3; c++) {
+              var v = cur[xc + c];
+              var blur = (prev[xm + c] + 2 * prev[xc + c] + prev[xp + c]
+                + 2 * cur[xm + c] + 4 * v + 2 * cur[xp + c]
+                + next[xm + c] + 2 * next[xc + c] + next[xp + c]) / 16;
+              data[oRow + xc + c] = v + amount * (v - blur);
+            }
+            // 알파는 그대로
+          }
+          var tmp = prev; prev = cur; cur = next; next = tmp;
+          copyRow(y + 2, next);
+        }
+        return y >= h;
+      }
+    };
+  }
+
+  /**
+   * 초고속 선명 확대 핵심(동기 전체 처리): 노이즈 완화 → Lanczos3 → 언샤프 마스크.
+   * UI는 같은 함수들을 행 밴드 단위로 나눠 호출한다.
+   */
+  function upscaleFastCore(data, w, h, scale, presetKey) {
+    var s = Number(scale) === 4 ? 4 : 2;
+    var p = presetFor(presetKey);
+    var work = new Uint8ClampedArray(data);
+    if (p.denoise > 0) {
+      var dc = makeDenoiseCursor(work, w, h, p.denoise);
+      dc.step(h);
+    }
+    var outW = w * s, outH = h * s;
+    var wX = buildWeights(w, outW, 3);
+    var wY = buildWeights(h, outH, 3);
+    var hBuf = new Uint8ClampedArray(h * outW * 4);
+    hPassRows(work, w, h, outW, wX, 0, h, hBuf);
+    var out = new Uint8ClampedArray(outW * outH * 4);
+    vPassRows(hBuf, outW, h, outH, wY, 0, outH, out);
+    if (p.sharpen > 0) {
+      var sc = makeSharpenCursor(out, outW, outH, p.sharpen);
+      sc.step(outH);
+    }
+    return { width: outW, height: outH, data: out };
+  }
+
+  /* CORE:END */
+
+  /* ══════════════════════════════════════════════════════════════
+     DOM 레이어
+     ══════════════════════════════════════════════════════════════ */
+
+  var SCRIPT_TIMEOUT_MS = 20000;
+  var MODEL_TIMEOUT_MS = 60000;
+
+  var state = {
+    file: null, name: "", srcBytes: 0, srcW: 0, srcH: 0,
+    srcCanvas: null, srcUrl: null,
+    settings: { mode: "ai", scale: 2, preset: "photo", format: "png", quality: 92 },
+    job: null, result: null, busy: false,
+    lens: false, view: "slider"
+  };
+
+  var engine = {
+    tfLoaded: false,
+    tfPromise: null,
+    models: {},
+    modelPromises: {}
+  };
+
+  var els = {};
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function hasClass(el, c) { return el && el.classList && el.classList.contains(c); }
+
+  function clearNode(el) { if (el) el.textContent = ""; }
+
+  function isMobileLike() {
+    try {
+      if (typeof window.matchMedia === "function" && window.matchMedia("(max-width: 760px)").matches) return true;
+      var ua = (typeof navigator !== "undefined" && navigator.userAgent) || "";
+      return /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    } catch (e) { return false; }
+  }
+
+  function abortError() {
+    var e = new Error("aborted");
+    e.aborted = true;
+    return e;
+  }
+
+  function yieldFrame() {
+    return new Promise(function (resolve) {
+      var done = false;
+      function fin() { if (!done) { done = true; resolve(); } }
+      if (typeof requestAnimationFrame === "function") {
+        try { requestAnimationFrame(fin); } catch (e) { setTimeout(fin, 0); }
+      }
+      setTimeout(fin, 50);
+    });
+  }
+
+  function withTimeout(promise, ms, tag) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var t = setTimeout(function () { if (!done) { done = true; var e = new Error(tag || "timeout"); e.code = tag || "timeout"; reject(e); } }, ms);
+      Promise.resolve(promise).then(function (v) {
+        if (!done) { done = true; clearTimeout(t); resolve(v); }
+      }, function (err) {
+        if (!done) { done = true; clearTimeout(t); reject(err); }
+      });
+    });
+  }
+
+  /* ── 토스트 / 안내 / 진행률 ── */
+  function showToast(msg) {
+    if (!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.className = "show";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.className = ""; }, 2600);
+  }
+
+  function showNotice(kind, msg) {
+    if (!els.notice) return;
+    els.notice.className = "notice is-on" + (kind ? " is-" + kind : "");
+    els.notice.textContent = msg;
+  }
+
+  function hideNotice() {
+    if (!els.notice) return;
+    els.notice.className = "notice";
+    els.notice.textContent = "";
+  }
+
+  function showProgress(on) {
+    if (!els.progress) return;
+    els.progress.classList.toggle("is-on", !!on);
+  }
+
+  function setProgress(label, ratio, detail) {
+    var pct = Math.max(0, Math.min(100, Math.round((Number(ratio) || 0) * 100)));
+    if (els.progLabel) els.progLabel.textContent = label || "";
+    if (els.progPct) els.progPct.textContent = pct + "%";
+    if (els.progFill) els.progFill.style.width = pct + "%";
+    if (els.progBar) els.progBar.setAttribute("aria-valuenow", String(pct));
+    if (detail !== undefined && els.progDetail) els.progDetail.textContent = detail || "";
+  }
+
+  function setSplit(p) {
+    var v = Math.max(0, Math.min(100, Number(p)));
+    if (isNaN(v)) v = 50;
+    var st = els.cmpStage && els.cmpStage.style;
+    if (st) {
+      if (typeof st.setProperty === "function") st.setProperty("--split", v + "%");
+      else st["--split"] = v + "%";
+    }
+  }
+
+  function setView(view) {
+    state.view = view === "side" ? "side" : "slider";
+    if (els.cmpCard) els.cmpCard.classList.toggle("is-side", state.view === "side");
+    var btns = document.querySelectorAll("[data-view]");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-view") === state.view;
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  /* ── 엔진 로딩 ── */
+  function loadScript(url, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (!settled) { settled = true; reject(new Error("timeout")); }
+      }, timeoutMs || SCRIPT_TIMEOUT_MS);
+      s.onload = function () { if (!settled) { settled = true; clearTimeout(timer); resolve(); } };
+      s.onerror = function () { if (!settled) { settled = true; clearTimeout(timer); reject(new Error("network")); } };
+      s.src = url;
+      s.async = true;
+      var parent = document.head || document.documentElement || document.body;
+      parent.appendChild(s);
+    });
+  }
+
+  function webglAvailable() {
+    try {
+      if (typeof window.WebGLRenderingContext === "undefined") return false;
+      var c = document.createElement("canvas");
+      var g = c.getContext("webgl2") || c.getContext("webgl");
+      return !!g;
+    } catch (e) { return false; }
+  }
+
+  function ensureTf(onStatus) {
+    if (window.tf && typeof window.tf.loadLayersModel === "function") {
+      engine.tfLoaded = true;
+      return Promise.resolve(window.tf);
+    }
+    if (engine.tfPromise) return engine.tfPromise;
+    engine.tfPromise = (function () {
+      if (!webglAvailable()) return Promise.reject(new Error("no-webgl"));
+      var chain = Promise.reject(new Error("start"));
+      var cdns = AI_ENGINE.cdns;
+      for (var i = 0; i < cdns.length; i++) {
+        (function (idx) {
+          chain = chain.catch(function (prevErr) {
+            if (idx > 0 && prevErr && prevErr.message === "no-webgl") throw prevErr;
+            onStatus && onStatus("AI 엔진(tf.js) 불러오는 중... (" + (idx + 1) + "/" + cdns.length + ")");
+            return loadScript(cdns[idx].tfjs, SCRIPT_TIMEOUT_MS).then(function () {
+              if (window.tf && typeof window.tf.loadLayersModel === "function") {
+                engine.tfLoaded = true;
+                return window.tf;
+              }
+              throw new Error("tf-missing");
+            });
+          });
+        })(i);
+      }
+      return chain.catch(function (err) {
+        engine.tfPromise = null;
+        throw err;
+      });
+    })();
+    return engine.tfPromise;
+  }
+
+  function ensureModel(scale, onStatus) {
+    var key = String(scale);
+    if (engine.models[key]) return Promise.resolve(engine.models[key]);
+    if (engine.modelPromises[key]) return engine.modelPromises[key];
+    var cdns = AI_ENGINE.cdns;
+    var chain = Promise.reject(new Error("start"));
+    for (var i = 0; i < cdns.length; i++) {
+      (function (idx) {
+        chain = chain.catch(function () {
+          onStatus && onStatus("AI 모델(x" + key + ") 불러오는 중... (" + (idx + 1) + "/" + cdns.length + ")");
+          var url = AI_ENGINE.modelUrl(idx, key);
+          var p = withTimeout(window.tf.loadLayersModel(url), MODEL_TIMEOUT_MS, "model-timeout");
+          return p.then(function (model) {
+            engine.models[key] = model;
+            return model;
+          });
+        });
+      })(i);
+    }
+    engine.modelPromises[key] = chain.catch(function (err) {
+      engine.modelPromises[key] = null;
+      throw err;
+    });
+    return engine.modelPromises[key];
+  }
+
+  function describeEngineError(err) {
+    var m = String((err && err.message) || err || "");
+    if (m === "no-webgl") return "이 브라우저에서 WebGL을 사용할 수 없음";
+    if (m === "timeout") return "AI 엔진 다운로드 시간 초과";
+    if (m === "model-timeout") return "AI 모델 다운로드 시간 초과";
+    if (m === "network") return "AI 엔진 네트워크 오류";
+    if (m === "tf-missing") return "AI 엔진을 초기화하지 못함";
+    if (/model|fetch|json|404|load|Failed/i.test(m)) return "AI 모델 파일을 불러오지 못함";
+    return "AI 추론 오류(" + (m.slice(0, 60) || "알 수 없음") + ")";
+  }
+
+  /* ── 작업 준비 ── */
+  function buildJob() {
+    var s = state.settings;
+    var est = estimate(state.srcW, state.srcH, s.scale, isMobileLike());
+    return {
+      mode: s.mode, scale: s.scale, preset: s.preset, format: s.format, quality: s.quality,
+      srcCanvas: state.srcCanvas, srcW: state.srcW, srcH: state.srcH,
+      factor: est.factor, inW: est.inW, inH: est.inH, est: est,
+      isMobile: isMobileLike(),
+      cancelled: false, totalTiles: 0, hasAlpha: false,
+      startedAt: 0
+    };
+  }
+
+  function makeWorkCanvas(job) {
+    if (job.factor >= 1) return { canvas: job.srcCanvas, w: job.inW, h: job.inH, scaled: false };
+    var c = document.createElement("canvas");
+    c.width = job.inW; c.height = job.inH;
+    var ctx = c.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(job.srcCanvas, 0, 0, job.inW, job.inH);
+    return { canvas: c, w: job.inW, h: job.inH, scaled: true };
+  }
+
+  /* ── AI 정밀 복원 (타일 분할) ── */
+  async function runAI(job) {
+    var tf = await ensureTf(function (msg) { setProgress(msg, 0.02, "처음 한 번만 내려받습니다. 이후에는 브라우저 캐시에서 불러옵니다."); });
+    var model = await ensureModel(job.scale, function (msg) { setProgress(msg, 0.08, "모델 크기는 2배 약 0.9MB, 4배 약 0.95MB 입니다."); });
+    if (job.cancelled) throw abortError();
+
+    var work = makeWorkCanvas(job);
+    var inW = work.w, inH = work.h;
+    var srcCtx = work.canvas.getContext("2d", { willReadFrequently: true });
+    var srcImg = srcCtx.getImageData(0, 0, inW, inH);
+    var hasAlpha = scanAlpha(srcImg.data);
+    job.hasAlpha = hasAlpha;
+
+    var conf = tileConfig(job.scale, job.isMobile);
+    var plan = tilePlan(inW, inH, conf.tile);
+    job.totalTiles = plan.total;
+
+    var scale = job.scale;
+    var resW = inW * scale, resH = inH * scale;
+    var resCanvas = document.createElement("canvas");
+    resCanvas.width = resW; resCanvas.height = resH;
+    var rctx = resCanvas.getContext("2d", { willReadFrequently: true });
+    var outImg = rctx.createImageData(resW, resH);
+    var outData = outImg.data;
+
+    var tileSize = conf.tile + conf.pad * 2;
+    var tileCanvas = document.createElement("canvas");
+    tileCanvas.width = tileSize; tileCanvas.height = tileSize;
+    var tctx = tileCanvas.getContext("2d", { willReadFrequently: true });
+    tctx.imageSmoothingEnabled = false;
+
+    var TILE_BASE = 0.1, TILE_SPAN = 0.8;
+    setProgress("타일 0 / " + plan.total + " 준비 중...", TILE_BASE, "이미지를 " + conf.tile + "px 타일 " + plan.total + "개로 나눠 차례로 복원합니다.");
+    await yieldFrame();
+
+    for (var idx = 0; idx < plan.total; idx++) {
+      if (job.cancelled) throw abortError();
+      var r = tileRect(idx, plan.cols, plan.rows, inW, inH, conf.tile, conf.pad);
+      tctx.clearRect(0, 0, tileSize, tileSize);
+      tctx.drawImage(work.canvas, r.sx, r.sy, r.sw, r.sh, 0, 0, r.sw, r.sh);
+
+      var outT = tf.tidy(function () {
+        var px = tf.browser.fromPixels(tileCanvas, 3);
+        var input = px.toFloat().expandDims(0);
+        var pred = model.predict(input);
+        return pred.clipByValue(0, 255).round().squeeze();
+      });
+      var arr = outT.dataSync();   // Float32Array [sh*scale, sw*scale, 3]
+      outT.dispose();
+
+      var ow = r.dw * scale, oh = r.dh * scale;
+      var cropX = r.cropX * scale, cropY = r.cropY * scale;
+      // 모델 출력은 tileCanvas 전체 크기(tileSize×scale) 기준의 3채널 버퍼다.
+      var tileW = tileSize * scale;
+      for (var yy = 0; yy < oh; yy++) {
+        var sOff = ((cropY + yy) * tileW + cropX) * 3;
+        var dOff = ((r.oy * scale + yy) * resW + r.ox * scale) * 4;
+        for (var xx = 0; xx < ow; xx++) {
+          var si = sOff + xx * 3;
+          var di = dOff + xx * 4;
+          outData[di] = arr[si];
+          outData[di + 1] = arr[si + 1];
+          outData[di + 2] = arr[si + 2];
+          outData[di + 3] = 255;
+        }
+      }
+      var frac = (idx + 1) / plan.total;
+      setProgress("타일 " + (idx + 1) + " / " + plan.total + " 처리 중...", TILE_BASE + TILE_SPAN * frac,
+        "AI 모델이 이 타일의 윤곽과 질감을 복원했습니다. 남은 타일 " + (plan.total - idx - 1) + "개.");
+      await yieldFrame();
+    }
+
+    // 투명 PNG: 알파 채널은 Lanczos로 확대해 유지
+    if (hasAlpha) {
+      if (job.cancelled) throw abortError();
+      setProgress("투명도(알파) 채널 확대 중...", 0.91, "색은 AI가 복원하고, 투명도는 Lanczos 보간으로 키워 합칩니다.");
+      await yieldFrame();
+      var wX = buildWeights(inW, resW, 3);
+      var wY = buildWeights(inH, resH, 3);
+      var hBuf = new Uint8ClampedArray(inH * resW * 4);
+      hPassRows(srcImg.data, inW, inH, resW, wX, 0, inH, hBuf);
+      var alphaBuf = new Uint8ClampedArray(resW * resH * 4);
+      for (var oy = 0; oy < resH; oy += 128) {
+        if (job.cancelled) throw abortError();
+        vPassRows(hBuf, resW, inH, resH, wY, oy, Math.min(resH, oy + 128), alphaBuf);
+        await yieldFrame();
+      }
+      for (var ai = 0; ai < outData.length; ai += 4) outData[ai + 3] = alphaBuf[ai + 3];
+      hBuf = null; alphaBuf = null;
+    }
+
+    // 프리셋 마무리 샤프닝 (약하게)
+    var aiSharpen = presetFor(job.preset).aiSharpen;
+    if (aiSharpen > 0) {
+      if (job.cancelled) throw abortError();
+      setProgress("디테일 마무리 샤프닝...", 0.95, "");
+      await yieldFrame();
+      var sc = makeSharpenCursor(outData, resW, resH, aiSharpen);
+      while (!sc.done()) {
+        if (job.cancelled) throw abortError();
+        sc.step(sc.pos() + 128);
+        await yieldFrame();
+      }
+    }
+
+    rctx.putImageData(outImg, 0, 0);
+    return { canvas: resCanvas };
+  }
+
+  /* ── 초고속 선명 확대 (Lanczos3 + 노이즈 완화 + 언샤프) ── */
+  async function runFast(job) {
+    var scale = job.scale;
+    var work = makeWorkCanvas(job);
+    var inW = work.w, inH = work.h;
+    var srcCtx = work.canvas.getContext("2d", { willReadFrequently: true });
+    var srcImg = srcCtx.getImageData(0, 0, inW, inH);
+    var data = new Uint8ClampedArray(srcImg.data);
+    job.hasAlpha = scanAlpha(data);
+    var p = presetFor(job.preset);
+    var B = 128;
+
+    if (p.denoise > 0) {
+      setProgress("노이즈 완화 중...", 0.03, "경계는 남기고 평평한 영역의 자글거림만 줄입니다.");
+      await yieldFrame();
+      var dc = makeDenoiseCursor(data, inW, inH, p.denoise);
+      while (!dc.done()) {
+        if (job.cancelled) throw abortError();
+        dc.step(dc.pos() + B);
+        setProgress("노이즈 완화 " + Math.min(inH, dc.pos()) + " / " + inH + " 행", 0.03 + 0.07 * (dc.pos() / inH), "");
+        await yieldFrame();
+      }
+    }
+
+    var resW = inW * scale, resH = inH * scale;
+    var wX = buildWeights(inW, resW, 3);
+    var wY = buildWeights(inH, resH, 3);
+    var hBuf = new Uint8ClampedArray(inH * resW * 4);
+    var y;
+    for (y = 0; y < inH; y += B) {
+      if (job.cancelled) throw abortError();
+      hPassRows(data, inW, inH, resW, wX, y, Math.min(inH, y + B), hBuf);
+      var doneH = Math.min(inH, y + B);
+      setProgress("가로 방향 Lanczos 확대 " + doneH + " / " + inH + " 행", 0.1 + 0.35 * (doneH / inH), "");
+      await yieldFrame();
+    }
+    var outData = new Uint8ClampedArray(resW * resH * 4);
+    for (y = 0; y < resH; y += B) {
+      if (job.cancelled) throw abortError();
+      vPassRows(hBuf, resW, inH, resH, wY, y, Math.min(resH, y + B), outData);
+      var doneV = Math.min(resH, y + B);
+      setProgress("세로 방향 Lanczos 확대 " + doneV + " / " + resH + " 행", 0.45 + 0.4 * (doneV / resH), "");
+      await yieldFrame();
+    }
+    hBuf = null;
+
+    if (p.sharpen > 0) {
+      setProgress("언샤프 마스크 샤프닝...", 0.88, "윤곽 경계를 세워 더 또렷하게 만듭니다.");
+      await yieldFrame();
+      var sc = makeSharpenCursor(outData, resW, resH, p.sharpen);
+      while (!sc.done()) {
+        if (job.cancelled) throw abortError();
+        sc.step(sc.pos() + B);
+        setProgress("언샤프 마스크 샤프닝 " + Math.min(resH, sc.pos()) + " / " + resH + " 행", 0.88 + 0.08 * (sc.pos() / resH), "");
+        await yieldFrame();
+      }
+    }
+
+    var resCanvas = document.createElement("canvas");
+    resCanvas.width = resW; resCanvas.height = resH;
+    var rctx = resCanvas.getContext("2d", { willReadFrequently: true });
+    var outImg = rctx.createImageData(resW, resH);
+    outImg.data.set(outData);
+    rctx.putImageData(outImg, 0, 0);
+    return { canvas: resCanvas };
+  }
+
+  function encodeCanvas(canvas, formatKey, quality) {
+    return new Promise(function (resolve, reject) {
+      var f = formatFor(formatKey);
+      var src = canvas;
+      if (f.key === "jpeg") {
+        var flat = document.createElement("canvas");
+        flat.width = canvas.width; flat.height = canvas.height;
+        var fctx = flat.getContext("2d");
+        fctx.fillStyle = "#ffffff";
+        fctx.fillRect(0, 0, flat.width, flat.height);
+        fctx.drawImage(canvas, 0, 0);
+        src = flat;
+      }
+      function done(blob) {
+        if (!blob) { reject(new Error("encode-failed")); return; }
+        resolve({ blob: blob, mime: f.mime, ext: f.ext });
+      }
+      if (typeof src.toBlob === "function") {
+        var q = f.key === "png" ? undefined : Math.max(0.5, Math.min(1, (Number(quality) || 92) / 100));
+        try { src.toBlob(done, f.mime, q); } catch (e) { reject(e); }
+      } else {
+        var dataUrl = src.toDataURL(f.mime, (Number(quality) || 92) / 100);
+        var bin = atob(String(dataUrl).split(",")[1] || "");
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        done(new Blob([bytes], { type: f.mime }));
+      }
+    });
+  }
+
+  /* ── 실행 ── */
+  function setBusy(b) {
+    state.busy = !!b;
+    var controls = document.querySelectorAll("[data-mode],[data-scale],[data-preset],[data-fmt],#btn-change,#btn-pick,[data-view],#btn-lens,#btn-again,#btn-download,#btn-lens");
+    for (var i = 0; i < controls.length; i++) controls[i].disabled = !!b;
+    if (els.btnRun) els.btnRun.disabled = !!b || !state.srcCanvas;
+    if (els.btnCancel) {
+      els.btnCancel.classList.toggle("is-hidden", !b);
+      els.btnCancel.disabled = false;
+      els.btnCancel.textContent = "취소";
+    }
+    if (els.quality) els.quality.disabled = !!b;
+    if (els.runHint) els.runHint.textContent = b ? "처리 중입니다. 위 진행률에서 타일 진행 상황을 확인하세요." : (state.srcCanvas ? "설정을 바꾸면 [업스케일 시작]으로 다시 복원하세요." : "이미지를 먼저 올려 주세요.");
+  }
+
+  function requestCancel() {
+    if (state.job) {
+      state.job.cancelled = true;
+      if (els.btnCancel) { els.btnCancel.textContent = "취소 중..."; els.btnCancel.disabled = true; }
+    }
+  }
+
+  async function startRun() {
+    if (state.busy || !state.srcCanvas) return;
+    var job = buildJob();
+    var now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+    job.startedAt = now;
+    state.job = job;
+    setBusy(true);
+    showProgress(true);
+    setProgress("준비 중...", 0.01, "");
+    hideNotice();
+
+    var usedMode = job.mode;
+    var fallbackReason = "";
+    var res = null;
+    try {
+      if (job.mode === "ai") {
+        try {
+          res = await runAI(job);
+        } catch (err) {
+          if (err && err.aborted) throw err;
+          fallbackReason = describeEngineError(err);
+          usedMode = "fast";
+          setProgress("AI 모델을 불러오지 못해 초고속 선명 확대 모드로 전환합니다...", 0.05, fallbackReason);
+          await yieldFrame();
+          res = await runFast(job);
+        }
+      } else {
+        res = await runFast(job);
+      }
+      if (job.cancelled) throw abortError();
+
+      setProgress("결과 이미지를 선택한 형식으로 인코딩 중...", 0.97, "출력 형식: " + formatFor(job.format).label);
+      await yieldFrame();
+      var enc = await encodeCanvas(res.canvas, job.format, job.quality);
+      var end = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+      var elapsed = Math.round(end - job.startedAt);
+
+      if (state.result && state.result.blobUrl) URL.revokeObjectURL(state.result.blobUrl);
+      state.result = {
+        canvas: res.canvas,
+        blob: enc.blob,
+        blobUrl: URL.createObjectURL(enc.blob),
+        name: outputName(state.name, job.scale, usedMode, job.format),
+        width: res.canvas.width, height: res.canvas.height,
+        srcW: job.srcW, srcH: job.srcH,
+        bytes: enc.blob.size || 0, ms: elapsed,
+        modeUsed: usedMode, requestedMode: job.mode,
+        scale: job.scale, preset: job.preset, format: job.format,
+        fallback: usedMode !== job.mode ? fallbackReason : ""
+      };
+      state.job = null;
+      setBusy(false);
+      setProgress("완료 — 결과를 확인하고 다운로드하세요", 1, "");
+      await yieldFrame();
+      showProgress(false);
+      renderResult();
+      if (state.result.fallback) {
+        showNotice("warn", "AI 모델을 불러오지 못해 초고속 선명 확대 모드로 처리했습니다. (" + state.result.fallback + ") 네트워크 연결과 브라우저의 WebGL 지원을 확인한 뒤 다시 시도해 보세요.");
+      } else {
+        showNotice("ok", "복원 완료 — 아래 결과 비교에서 원본과 나란히 확인한 뒤 다운로드하세요.");
+      }
+      showToast("업스케일 완료 — 결과를 확인하고 다운로드하세요");
+    } catch (err) {
+      state.job = null;
+      setBusy(false);
+      showProgress(false);
+      if (err && err.aborted) {
+        showNotice("", "작업을 취소했습니다. 원본과 설정은 그대로 남아 있습니다.");
+        showToast("작업을 취소했습니다");
+      } else {
+        showNotice("err", "처리에 실패했습니다: " + describeEngineError(err) + " — 초고속 선명 확대 모드로 다시 시도해 보세요.");
+        showToast("처리에 실패했습니다");
+      }
+    }
+  }
+
+  /* ── 파일 읽기 ── */
+  function loadImageFile(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        resolve(img);
+      };
+      img.onerror = function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        reject(new Error("decode"));
+      };
+      img.src = url;
+    });
+  }
+
+  function dropResult() {
+    if (state.result && state.result.blobUrl) { try { URL.revokeObjectURL(state.result.blobUrl); } catch (e) {} }
+    state.result = null;
+    clearNode(els.cmpAfterHolder);
+    clearNode(els.sideAfterHolder);
+    if (els.resultCard) els.resultCard.classList.add("is-hidden");
+    if (els.resStale) els.resStale.textContent = "";
+  }
+
+  async function handleFile(file) {
+    if (!file) return;
+    if (!isSupportedFile(file)) {
+      showNotice("err", "JPG, PNG, WebP 이미지만 지원합니다. HEIC·GIF 등은 먼저 JPG나 PNG로 저장한 뒤 올려 주세요.");
+      return;
+    }
+    var pre = validateMeta({ name: file.name, type: file.type, size: file.size });
+    if (!pre.ok) { showNotice("err", pre.message); return; }
+    showNotice("", "이미지를 여는 중...");
+    try {
+      var img = await loadImageFile(file);
+      var w = img.naturalWidth || img.width || 0;
+      var h = img.naturalHeight || img.height || 0;
+      if (!w || !h) throw new Error("dims");
+      var v = validateMeta({ name: file.name, type: file.type, size: file.size, width: w, height: h });
+      if (!v.ok) { showNotice("err", v.message); return; }
+      var c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      var ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+
+      if (state.srcUrl) { try { URL.revokeObjectURL(state.srcUrl); } catch (e) {} }
+      state.srcUrl = URL.createObjectURL(file);
+      state.file = file;
+      state.name = file.name || "image";
+      state.srcBytes = file.size || 0;
+      state.srcW = w; state.srcH = h;
+      state.srcCanvas = c;
+      dropResult();
+
+      els.fiName.textContent = state.name;
+      var fmtLabel = (String(file.type || "").replace("image/", "") || extOf(file.name) || "image").toUpperCase();
+      els.fiMeta.textContent = w + " × " + h + "px · " + formatBytes(state.srcBytes) + " · " + fmtLabel;
+      els.fiThumb.src = state.srcUrl;
+      els.fileInfo.classList.remove("is-hidden");
+      renderSettingsUI();
+      showNotice("ok", "이미지를 열었습니다. 복원 방식과 배율을 고른 뒤 [업스케일 시작]을 눌러 주세요.");
+    } catch (err) {
+      showNotice("err", "이미지를 열지 못했습니다. 파일이 손상되었거나 브라우저가 지원하지 않는 형식일 수 있습니다.");
+    }
+  }
+
+  /* ── 화면 갱신 ── */
+  function renderSettingsUI() {
+    var s = state.settings;
+    var i;
+    var modes = document.querySelectorAll("[data-mode]");
+    for (i = 0; i < modes.length; i++) {
+      var onM = modes[i].getAttribute("data-mode") === s.mode;
+      modes[i].setAttribute("aria-pressed", onM ? "true" : "false");
+    }
+    var scales = document.querySelectorAll("[data-scale]");
+    for (i = 0; i < scales.length; i++) {
+      var onS = Number(scales[i].getAttribute("data-scale")) === Number(s.scale);
+      scales[i].setAttribute("aria-pressed", onS ? "true" : "false");
+    }
+    var presets = document.querySelectorAll("[data-preset]");
+    for (i = 0; i < presets.length; i++) {
+      var onP = presets[i].getAttribute("data-preset") === s.preset;
+      presets[i].setAttribute("aria-pressed", onP ? "true" : "false");
+    }
+    var fmts = document.querySelectorAll("[data-fmt]");
+    for (i = 0; i < fmts.length; i++) {
+      var onF = fmts[i].getAttribute("data-fmt") === s.format;
+      fmts[i].setAttribute("aria-pressed", onF ? "true" : "false");
+    }
+    if (els.qualityRow) els.qualityRow.classList.toggle("is-hidden", s.format === "png");
+    if (els.qOut) els.qOut.textContent = s.quality + "%";
+    if (els.inQuality && String(els.inQuality.value) !== String(s.quality)) els.inQuality.value = String(s.quality);
+    if (els.fmtNote) els.fmtNote.textContent = formatFor(s.format).note;
+
+    // 모드 안내 (첫 다운로드 용량/소요)
+    if (els.modeNoteText) {
+      if (s.mode === "ai") {
+        var bytes = AI_ENGINE.firstLoadBytes(s.scale);
+        var confPreview = tileConfig(s.scale, isMobileLike());
+        var tiles = state.srcCanvas ? tilePlan(state.srcW, state.srcH, confPreview.tile).total : 0;
+        els.modeNoteText.innerHTML = "<strong>AI 정밀 복원</strong> — 첫 실행 때 AI 엔진(tf.js 1.4MB)과 " + s.scale + "배 모델(약 " + (s.scale === 4 ? "0.93" : "0.90") + "MB)을 합쳐 <strong>약 " + (bytes / 1000000).toFixed(1) + "MB</strong>를 내려받습니다(압축 전송 기준 약 1.1MB). 보통 Wi-Fi에서 <strong>3~15초</strong>, 처리 시간은 이미지와 기기에 따라 수 초~수십 초" + (tiles ? " · 이 이미지는 타일 <strong>" + tiles + "개</strong>로 분할 처리" : " · 타일 분할 처리로 메모리를 아낍니다") + ".";
+      } else {
+        els.modeNoteText.innerHTML = "<strong>초고속 선명 확대 (1초)</strong> — <strong>다운로드 0MB</strong>. Lanczos3 리샘플링 + 언샤프 마스크 + 노이즈 완화를 브라우저 코드만으로 즉시 실행합니다. AI 모델을 불러오지 못할 때도 이 모드로 자동 전환됩니다.";
+      }
+    }
+    updateEstimate();
+    if (state.result) {
+      var changed = state.result.scale !== s.scale || state.result.format !== s.format || state.result.modeUsed !== s.mode || state.result.preset !== s.preset;
+      if (els.resStale) els.resStale.textContent = changed ? "설정이 바뀌었습니다 — [업스케일 시작]을 다시 눌러 새 설정으로 복원하세요." : "";
+    }
+  }
+
+  function updateEstimate() {
+    var s = state.settings;
+    if (!state.srcCanvas) {
+      if (els.estMain) els.estMain.textContent = "이미지를 올리면 예상 출력 해상도를 여기에 표시합니다.";
+      if (els.estSub) els.estSub.textContent = "";
+      if (els.estWarn) { els.estWarn.classList.add("is-hidden"); els.estWarn.textContent = ""; }
+      if (els.btnRun) els.btnRun.disabled = true;
+      if (els.runHint && !state.busy) els.runHint.textContent = "이미지를 먼저 올려 주세요.";
+      return;
+    }
+    var est = estimate(state.srcW, state.srcH, s.scale, isMobileLike());
+    if (els.estMain) {
+      els.estMain.innerHTML = "예상 출력: <b>" + est.outW + " × " + est.outH + "</b> (" + formatPixels(est.outPixels) + ") · 원본 " + est.srcW + " × " + est.srcH + "에서 " + s.scale + "배";
+    }
+    var sub = "";
+    if (s.mode === "ai") {
+      var conf = tileConfig(s.scale, isMobileLike());
+      var plan = tilePlan(est.inW, est.inH, conf.tile);
+      sub = MODES.ai.label + " · 용도: " + presetFor(s.preset).label + " · " + conf.tile + "px 타일 " + plan.total + "개(" + plan.cols + "×" + plan.rows + ")로 나눠 처리";
+    } else {
+      sub = MODES.fast.label + " · 용도: " + presetFor(s.preset).label + " · 다운로드 없이 행 단위로 나눠 처리";
+    }
+    if (est.overCap) {
+      sub += " · 안전 상한 적용";
+    }
+    if (els.estSub) els.estSub.textContent = sub;
+
+    var msg = "";
+    if (est.overCap) {
+      var pctKeep = Math.round((est.inW / est.srcW) * 100);
+      msg = "⚠ 예상 출력 " + est.outW + " × " + est.outH + " (" + formatPixels(est.outPixels) + ")은 메모리 보호 자동 상한(" + formatPixels(est.capPixels) + (isMobileLike() ? " · 휴대폰" : "") + ")을 넘습니다. 원본을 " + pctKeep + "% 크기(" + est.inW + " × " + est.inH + ")로 줄여 최종 " + est.finalW + " × " + est.finalH + " (" + formatPixels(est.finalPixels) + ")로 처리합니다.";
+    } else if (est.warn) {
+      if (s.scale === 4 && Math.max(est.srcW, est.srcH) >= LIMITS.warnEdge4x) {
+        msg = "⚠ 가로·세로가 " + LIMITS.warnEdge4x + "px 이상인 이미지(" + est.srcW + " × " + est.srcH + ")를 4배로 키웁니다. 출력이 " + est.outW + " × " + est.outH + " (" + formatPixels(est.outPixels) + ")로 커져 모바일에서 오래 걸리거나 메모리가 부족할 수 있습니다. 시간이 오래 걸리면 취소하고 2배로 다시 시도해 보세요.";
+      } else {
+        msg = "⚠ 결과가 " + formatPixels(est.outPixels) + "(" + est.outW + " × " + est.outH + ")로 큽니다. 모바일에서는 처리 시간이 길어질 수 있고, 4배는 과도한 링잉이 생길 수 있으니 2배를 권합니다.";
+      }
+    }
+    if (els.estWarn) {
+      if (msg) { els.estWarn.textContent = msg; els.estWarn.classList.remove("is-hidden"); }
+      else { els.estWarn.textContent = ""; els.estWarn.classList.add("is-hidden"); }
+    }
+    if (els.btnRun) els.btnRun.disabled = state.busy || est.tooSide;
+    if (els.runHint && !state.busy) {
+      els.runHint.textContent = est.tooSide ? ("한 변이 " + LIMITS.maxSide + "px을 넘어 처리할 수 없습니다.") : "설정을 바꾸면 [업스케일 시작]으로 다시 복원하세요.";
+    }
+  }
+
+  function renderResult() {
+    var res = state.result;
+    if (!res) return;
+    els.resultCard.classList.remove("is-hidden");
+    els.resSrc.textContent = res.srcW + " × " + res.srcH;
+    els.resDims.textContent = res.width + " × " + res.height;
+    els.resSize.textContent = formatBytes(res.bytes);
+    els.resMode.textContent = (MODES[res.modeUsed] ? MODES[res.modeUsed].label : res.modeUsed) + " · " + (res.ms / 1000).toFixed(res.ms < 10000 ? 1 : 0) + "초";
+    if (els.resStale) els.resStale.textContent = "";
+
+    els.cmpBefore.src = state.srcUrl || "";
+    els.sideBefore.src = state.srcUrl || "";
+
+    clearNode(els.cmpAfterHolder);
+    els.cmpAfterHolder.appendChild(res.canvas);
+    clearNode(els.sideAfterHolder);
+    try {
+      var side = document.createElement("canvas");
+      side.width = res.width; side.height = res.height;
+      side.getContext("2d").drawImage(res.canvas, 0, 0);
+      els.sideAfterHolder.appendChild(side);
+    } catch (e) { /* 사이드 뷰 복제 실패는 치명적이지 않다 */ }
+
+    els.dlName.textContent = res.name;
+    els.btnDownload.disabled = false;
+    els.btnAgain.disabled = false;
+
+    if (els.cmpRange) { els.cmpRange.value = "50"; }
+    setSplit(50);
+    setView(state.view);
+    if (state.lens) drawLensCenter();
+  }
+
+  /* ── 2배 돋보기 ── */
+  function drawLensCenter() {
+    var frame = els.cmpFrame;
+    if (!frame || typeof frame.getBoundingClientRect !== "function") return;
+    var rect = frame.getBoundingClientRect();
+    if (!rect || !rect.width || !rect.height) return;
+    drawLensAt(rect.width / 2, rect.height / 2);
+  }
+
+  function drawLensAt(px, py) {
+    var res = state.result;
+    var frame = els.cmpFrame, lens = els.lens, stage = els.cmpStage;
+    if (!res || !frame || !lens || !stage) return;
+    var rect = stage.getBoundingClientRect ? stage.getBoundingClientRect() : null;
+    if (!rect || !rect.width || !rect.height) return;
+    var ctx;
+    try { ctx = lens.getContext("2d"); } catch (e) { return; }
+    if (!ctx) return;
+    var L = lens.width || 220;
+    var half = L / 2;
+    var zoom = 2;
+    var rw = half / zoom;   // 출력 픽셀 기준 돋보기 가로 시야
+    var rh = L / zoom;      // 출력 픽셀 기준 세로 시야
+    var ox = px / rect.width * res.width;
+    var oy = py / rect.height * res.height;
+    var sxOut = ox - rw / 2, syOut = oy - rh / 2;
+    if (res.width > rw) { sxOut = Math.max(0, Math.min(res.width - rw, sxOut)); } else { sxOut = 0; }
+    if (res.height > rh) { syOut = Math.max(0, Math.min(res.height - rh, syOut)); } else { syOut = 0; }
+
+    ctx.setTransform && ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#15121f";
+    ctx.fillRect(0, 0, L, L);
+
+    // 왼쪽 절반: 원본을 결과 픽셀 영역에 맞춰 확대
+    var sc = state.srcCanvas;
+    if (sc && sc.width && sc.height) {
+      var sScaleX = sc.width / res.width, sScaleY = sc.height / res.height;
+      var bx = sxOut * sScaleX, by = syOut * sScaleY;
+      var bw = rw * sScaleX, bh = rh * sScaleY;
+      ctx.imageSmoothingEnabled = true;
+      try { ctx.drawImage(sc, bx, by, bw, bh, 0, 0, half, L); } catch (e) {}
+    }
+    // 오른쪽 절반: 결과 픽셀을 2배로 그대로 확대
+    ctx.imageSmoothingEnabled = false;
+    try { ctx.drawImage(res.canvas, sxOut, syOut, Math.min(rw, res.width), Math.min(rh, res.height), half, 0, half, L); } catch (e) {}
+    ctx.imageSmoothingEnabled = true;
+
+    // 구분선
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    ctx.fillRect(half - 1, 0, 2, L);
+    // 하단 라벨
+    ctx.fillStyle = "rgba(0,0,0,.62)";
+    ctx.fillRect(0, L - 22, L, 22);
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 12px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("원본 2×", half / 2, L - 11);
+    ctx.fillText("결과 2×", half + half / 2, L - 11);
+
+    // 돋보기 위치 (CSS px)
+    var cssW = lens.clientWidth || L;
+    var cssH = lens.clientHeight || L;
+    var fw = rect.width, fh = rect.height;
+    var left = px - cssW / 2, top = py - cssH / 2;
+    if (fw > cssW) left = Math.max(0, Math.min(fw - cssW, left)); else left = 0;
+    if (fh > cssH) top = Math.max(0, Math.min(fh - cssH, top)); else top = 0;
+    lens.style.left = Math.round(left) + "px";
+    lens.style.top = Math.round(top) + "px";
+    try { stage.appendChild(lens); } catch (e) {}
+  }
+
+  function toggleLens(force) {
+    state.lens = force === undefined ? !state.lens : !!force;
+    if (els.cmpFrame) els.cmpFrame.classList.toggle("is-lens", state.lens);
+    if (els.cmpCard) els.cmpCard.classList.toggle("is-lens", state.lens);
+    if (els.btnLens) {
+      els.btnLens.setAttribute("aria-pressed", state.lens ? "true" : "false");
+      els.btnLens.textContent = state.lens ? "2배 돋보기 끄기" : "2배 돋보기";
+    }
+    if (state.lens && state.result) drawLensCenter();
+  }
+
+  function downloadResult() {
+    var res = state.result;
+    if (!res || !res.blobUrl) return;
+    var a = document.createElement("a");
+    a.href = res.blobUrl;
+    a.download = res.name;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast("저장을 시작했습니다: " + res.name);
+  }
+
+  /* ── 이벤트 연결 ── */
+  function bind() {
+    els.dropzone.addEventListener("click", function (e) {
+      if (e && e.target && e.target.id === "btn-pick") return;
+      if (!state.busy) els.fileInput.click();
+    });
+    els.btnPick.addEventListener("click", function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (!state.busy) els.fileInput.click();
+    });
+    els.dropzone.addEventListener("keydown", function (e) {
+      var k = e && e.key;
+      if (k === "Enter" || k === " ") { if (e.preventDefault) e.preventDefault(); if (!state.busy) els.fileInput.click(); }
+    });
+    ["dragenter", "dragover"].forEach(function (t) {
+      els.dropzone.addEventListener(t, function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        els.dropzone.classList.add("is-over");
+      });
+    });
+    ["dragleave", "dragend"].forEach(function (t) {
+      els.dropzone.addEventListener(t, function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        els.dropzone.classList.remove("is-over");
+      });
+    });
+    els.dropzone.addEventListener("drop", function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      if (e && e.stopPropagation) e.stopPropagation();
+      els.dropzone.classList.remove("is-over");
+      if (state.busy) return;
+      var files = e && (e.dataTransfer && e.dataTransfer.files || (e.files));
+      if (files && files[0]) handleFile(files[0]);
+    });
+    if (document.addEventListener) {
+      document.addEventListener("dragover", function (e) { if (e && e.preventDefault) e.preventDefault(); });
+      document.addEventListener("drop", function (e) { if (e && e.preventDefault) e.preventDefault(); });
+    }
+    if (els.fileInput) {
+      els.fileInput.addEventListener("change", function () {
+        var f = els.fileInput.files && els.fileInput.files[0];
+        if (!state.busy) handleFile(f);
+        try { els.fileInput.value = ""; } catch (e) {}
+      });
+    }
+    els.btnChange.addEventListener("click", function () { if (!state.busy) els.fileInput.click(); });
+
+    var modes = document.querySelectorAll("[data-mode]");
+    for (var i = 0; i < modes.length; i++) {
+      modes[i].addEventListener("click", function (e) {
+        if (state.busy) return;
+        state.settings.mode = this.getAttribute("data-mode") === "fast" ? "fast" : "ai";
+        renderSettingsUI();
+      });
+    }
+    var scales = document.querySelectorAll("[data-scale]");
+    for (i = 0; i < scales.length; i++) {
+      scales[i].addEventListener("click", function () {
+        if (state.busy) return;
+        state.settings.scale = Number(this.getAttribute("data-scale")) === 4 ? 4 : 2;
+        renderSettingsUI();
+      });
+    }
+    var presets = document.querySelectorAll("[data-preset]");
+    for (i = 0; i < presets.length; i++) {
+      presets[i].addEventListener("click", function () {
+        if (state.busy) return;
+        var k = this.getAttribute("data-preset");
+        state.settings.preset = PRESETS[k] ? k : "photo";
+        renderSettingsUI();
+      });
+    }
+    var fmts = document.querySelectorAll("[data-fmt]");
+    for (i = 0; i < fmts.length; i++) {
+      fmts[i].addEventListener("click", function () {
+        if (state.busy) return;
+        var k = this.getAttribute("data-fmt");
+        state.settings.format = FORMATS[k] ? k : "png";
+        renderSettingsUI();
+      });
+    }
+    if (els.inQuality) {
+      els.inQuality.addEventListener("input", function () {
+        state.settings.quality = Math.max(60, Math.min(100, Number(els.inQuality.value) || 92));
+        if (els.qOut) els.qOut.textContent = state.settings.quality + "%";
+        if (state.result) updateEstimate();
+      });
+    }
+    els.btnRun.addEventListener("click", function () { startRun(); });
+    els.btnCancel.addEventListener("click", function () { requestCancel(); });
+    els.btnDownload.addEventListener("click", function () { downloadResult(); });
+    els.btnAgain.addEventListener("click", function () {
+      if (!state.srcCanvas) return;
+      try { els.settingsCard.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+      showNotice("", "설정을 바꾼 뒤 [업스케일 시작]을 눌러 다시 복원하세요. 위 결과는 새로 복원하기 전까지 그대로 남아 있습니다.");
+    });
+
+    els.cmpRange.addEventListener("input", function () { setSplit(els.cmpRange.value); });
+    var views = document.querySelectorAll("[data-view]");
+    for (i = 0; i < views.length; i++) {
+      views[i].addEventListener("click", function () { setView(this.getAttribute("data-view")); });
+    }
+    els.btnLens.addEventListener("click", function () { toggleLens(); });
+
+    function lensMove(e) {
+      if (!state.lens || !state.result || !els.cmpStage.getBoundingClientRect) return;
+      var rect = els.cmpStage.getBoundingClientRect();
+      if (!rect || !rect.width) return;
+      var cx = e && typeof e.clientX === "number" ? e.clientX : (e && e.touches && e.touches[0] ? e.touches[0].clientX : null);
+      var cy = e && typeof e.clientY === "number" ? e.clientY : (e && e.touches && e.touches[0] ? e.touches[0].clientY : null);
+      if (cx === null || cy === null) return;
+      drawLensAt(cx - rect.left, cy - rect.top);
+    }
+    els.cmpStage.addEventListener("pointermove", lensMove);
+    els.cmpStage.addEventListener("pointerdown", lensMove);
+    els.cmpStage.addEventListener("touchmove", lensMove);
+    els.cmpStage.addEventListener("mousemove", lensMove);
+  }
+
+  function init() {
+    els = {
+      dropzone: $("dropzone"), btnPick: $("btn-pick"), fileInput: $("file-input"),
+      fileInfo: $("file-info"), fiThumb: $("fi-thumb"), fiName: $("fi-name"), fiMeta: $("fi-meta"),
+      btnChange: $("btn-change"), notice: $("notice"),
+      settingsCard: $("settings-card"), modeNoteText: $("mode-note-text"),
+      qualityRow: $("quality-row"), inQuality: $("in-quality"), qOut: $("q-out"), fmtNote: $("fmt-note"),
+      estimate: $("estimate"), estMain: $("est-main"), estSub: $("est-sub"), estWarn: $("est-warn"),
+      btnRun: $("btn-run"), btnCancel: $("btn-cancel"), runHint: $("run-hint"),
+      progress: $("progress"), progLabel: $("prog-label"), progPct: $("prog-pct"), progBar: $("prog-bar"),
+      progFill: $("prog-fill"), progDetail: $("prog-detail"),
+      resultCard: $("result-card"), resStale: $("res-stale"), resSrc: $("res-src"), resDims: $("res-dims"),
+      resSize: $("res-size"), resMode: $("res-mode"),
+      cmpCard: $("cmp-card"), cmpFrame: $("cmp-frame"), cmpStage: $("cmp-stage"), cmpBefore: $("cmp-before"),
+      cmpAfterHolder: $("cmp-after-holder"), cmpRange: $("cmp-range"), lens: $("lens"),
+      sideBefore: $("side-before"), sideAfterHolder: $("side-after-holder"),
+      btnLens: $("btn-lens"), btnDownload: $("btn-download"), btnAgain: $("btn-again"), dlName: $("dl-name"),
+      toast: $("toast")
+    };
+    bind();
+    renderSettingsUI();
+  }
+
+  init();
+
+  var API = {
+    MODES: MODES, SCALES: SCALES, PRESETS: PRESETS, FORMATS: FORMATS, LIMITS: LIMITS, AI_ENGINE: AI_ENGINE,
+    state: state, settings: state.settings, engine: engine,
+    formatBytes: formatBytes, formatPixels: formatPixels, extOf: extOf,
+    isSupportedFile: isSupportedFile, validateMeta: validateMeta, estimate: estimate,
+    tileConfig: tileConfig, tilePlan: tilePlan, tileRect: tileRect, outputName: outputName,
+    presetFor: presetFor, formatFor: formatFor, scanAlpha: scanAlpha,
+    lanczosKernel: lanczosKernel, buildWeights: buildWeights, hPassRows: hPassRows, vPassRows: vPassRows,
+    makeDenoiseCursor: makeDenoiseCursor, makeSharpenCursor: makeSharpenCursor,
+    upscaleFastCore: upscaleFastCore,
+    handleFile: handleFile, startRun: startRun, requestCancel: requestCancel, downloadResult: downloadResult,
+    setSplit: setSplit, setView: setView, toggleLens: toggleLens, drawLensAt: drawLensAt,
+    renderSettingsUI: renderSettingsUI, updateEstimate: updateEstimate, renderResult: renderResult,
+    dropResult: dropResult, showToast: showToast, showNotice: showNotice, hideNotice: hideNotice,
+    setProgress: setProgress, showProgress: showProgress, requestCancel: requestCancel,
+    describeEngineError: describeEngineError, loadScript: loadScript, webglAvailable: webglAvailable,
+    ensureTf: ensureTf, ensureModel: ensureModel, el: function () { return els; }
+  };
+
+  window.__UP = API;
+})();
+</script>
+</body>
+</html>

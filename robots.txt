@@ -1,0 +1,5 @@
+# AI 화질 업스케일러 (2배·4배 고화질 복원)
+User-agent: *
+Allow: /
+
+Sitemap: https://yunhaer.github.io/ai-upscaler/sitemap.xml
