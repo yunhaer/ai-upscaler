@@ -3,7 +3,7 @@
 흐릿한 사진·썸네일·일러스트·캡처를 **서버 전송 없이 브라우저 안에서만** AI로 2배·4배 업스케일하는 무료 정적 웹도구입니다.
 수익화 웹도구 4호이며, GitHub Pages에 그대로 올릴 수 있는 단일 HTML 구성입니다.
 
-- 배포 예정 주소: **https://yunhaer.github.io/ai-upscaler/**
+- 배포 주소 (2026-12-16 배포 완료): **https://yunhaer.github.io/ai-upscaler/**
 - 개인정보처리방침: https://yunhaer.github.io/ai-upscaler/privacy.html
 - 이전 도구: [1호 주식 평단가·양도세 계산기](https://yunhaer.github.io/stock-calc/) · [2호 CB·유상증자 희석 시뮬레이터](https://yunhaer.github.io/dilution-sim/) · [3호 이미지 용량 압축·리사이즈](https://yunhaer.github.io/image-tools/)
 
@@ -99,6 +99,12 @@ python3 web-tools/ai-upscaler-tests/run_browser_test.py # 실제 Chromium: AI �
 
 GitHub Pages 저장소 `yunhaer/ai-upscaler`의 루트에 이 폴더의 파일 6개를 올리고 `Settings → Pages → Branch main / (root)`를 켜면 됩니다.
 `canonical`, `og:url`, `og:image`, `sitemap.xml`, `robots.txt` 모두 `https://yunhaer.github.io/ai-upscaler/` 기준으로 맞춰져 있습니다.
+
+- 배포 상태: **2026-12-16 배포 완료** — `main` / `/ (root)`, Enforce HTTPS 켜짐.
+  `/`·`/privacy.html`·`/robots.txt`·`/sitemap.xml`·`/og-image.png` 모두 HTTP 200(라이브 응답이 이 폴더 원본과 바이트 단위로 동일).
+- 라이브 브라우저 검증(2026-12-16, Windows Chrome + 실제 픽스처): AI 2배 `photo.png` 120×80 → 240×160(결과가 로컬 헤드리스 AI 결과와 99.97% 동일 픽셀), AI 4배 `alpha.png` 32×32 → 128×128(알파 유지),
+  `big.png` 420×300 → 840×600은 160px 타일 6개로 나눠 처리되며 `타일 2 / 6` 진행률·취소 버튼이 실제로 표시됨. 비교 슬라이더·나란히 보기·2배 돋보기 정상.
+  페이지가 요청한 외부 자원은 jsDelivr의 tf.js·모델 3건뿐이며 사진 데이터 요청은 0건. 스크린샷과 산출물은 `../ai-upscaler-live-2026-12-16/`에 있습니다.
 
 ## 주의
 
