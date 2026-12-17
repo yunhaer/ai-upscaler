@@ -3,9 +3,9 @@
 흐릿한 사진·썸네일·일러스트·캡처를 **서버 전송 없이 브라우저 안에서만** AI로 2배·4배 업스케일하는 무료 정적 웹도구입니다.
 수익화 웹도구 4호이며, GitHub Pages에 그대로 올릴 수 있는 단일 HTML 구성입니다.
 
-- 배포 주소 (2026-12-16 배포 완료): **https://yunhaer.github.io/ai-upscaler/**
-- 개인정보처리방침: https://yunhaer.github.io/ai-upscaler/privacy.html
-- 이전 도구: [1호 주식 평단가·양도세 계산기](https://yunhaer.github.io/stock-calc/) · [2호 CB·유상증자 희석 시뮬레이터](https://yunhaer.github.io/dilution-sim/) · [3호 이미지 용량 압축·리사이즈](https://yunhaer.github.io/image-tools/)
+- 배포 주소 (2026-12-16 배포 완료): **https://yunhaer.com/ai-upscaler/**
+- 개인정보처리방침: https://yunhaer.com/ai-upscaler/privacy.html
+- 이전 도구: [1호 주식 평단가·양도세 계산기](https://yunhaer.com/stock-calc/) · [2호 CB·유상증자 희석 시뮬레이터](https://yunhaer.com/dilution-sim/) · [3호 이미지 용량 압축·리사이즈](https://yunhaer.com/image-tools/)
 
 ## 파일
 
@@ -98,7 +98,7 @@ python3 web-tools/ai-upscaler-tests/run_browser_test.py # 실제 Chromium: AI �
 ## 배포
 
 GitHub Pages 저장소 `yunhaer/ai-upscaler`의 루트에 이 폴더의 파일 6개를 올리고 `Settings → Pages → Branch main / (root)`를 켜면 됩니다.
-`canonical`, `og:url`, `og:image`, `sitemap.xml`, `robots.txt` 모두 `https://yunhaer.github.io/ai-upscaler/` 기준으로 맞춰져 있습니다.
+`canonical`, `og:url`, `og:image`, `sitemap.xml`, `robots.txt` 모두 `https://yunhaer.com/ai-upscaler/` 기준으로 맞춰져 있습니다.
 
 - 배포 상태: **2026-12-16 배포 완료** — `main` / `/ (root)`, Enforce HTTPS 켜짐.
   `/`·`/privacy.html`·`/robots.txt`·`/sitemap.xml`·`/og-image.png` 모두 HTTP 200(라이브 응답이 이 폴더 원본과 바이트 단위로 동일).
